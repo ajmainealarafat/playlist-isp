@@ -219,7 +219,6 @@
         const warnEl = document.getElementById("firebaseWarning");
         const submitBtn = document.getElementById("submitCommentBtn");
         const showWarn = (m) => { warnEl.textContent = m; warnEl.classList.remove("d-none"); };
-        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&","<":"<",">":">",'"':""","'":"'" }[c]));
 
         function renderVotes() {
             const total = counts.smooth + counts.buffering + counts.down;
@@ -231,7 +230,7 @@
                 const c = counts[opt];
                 const pct = total ? Math.round((c / total) * 100) : 0;
                 document.getElementById("bar-" + opt).style.width = pct + "%";
-                document.getElementById("stats-" + opt).textContent = pct + "% (" + c + ")";
+                document.getElementById("stats-" + opt).textContent = `${pct}% (${c})`;
                 btn.disabled = locked || !uid;
                 btn.classList.remove("selected-smooth", "selected-buffering", "selected-down");
                 const badge = document.getElementById("badge-" + opt);
@@ -245,9 +244,9 @@
             document.getElementById("voteBtn-" + opt).addEventListener("click", async () => {
                 if (!uid) return;
                 try {
-                    await set(ref(db, "isp_votes/" + uid), { choice: opt, updatedAt: Date.now() });
+                    await set(ref(db, `isp_votes/${uid}`), { choice: opt, updatedAt: Date.now() });
                     changing = false;
-                } catch (e) { showWarn("ভোট সেভ হচ্ছে না: " + e.message); }
+                } catch (e) { showWarn(`ভোট সেভ হচ্ছে না: ${e.message}`); }
             });
         });
 
@@ -264,7 +263,7 @@
             counts = next;
             myVote = mine;
             renderVotes();
-        }, (e) => showWarn("ভোট লোড হচ্ছে না: " + e.message));
+        }, (e) => showWarn(`ভোট লোড হচ্ছে না: ${e.message}`));
 
         onValue(query(ref(db, "isp_comments"), limitToLast(50)), (snap) => {
             const rows = [];
@@ -272,18 +271,42 @@
             rows.reverse();
             document.getElementById("totalCommentsCount").textContent = rows.length;
             const list = document.getElementById("commentsList");
+            list.replaceChildren();
             if (!rows.length) {
-                list.innerHTML = '<div class="text-center py-3 small" style="color:var(--text-muted);">এখনও কোনো কমেন্ট নেই।</div>';
+                const empty = document.createElement("div");
+                empty.className = "text-center py-3 small";
+                empty.style.color = "var(--text-muted)";
+                empty.textContent = "এখনও কোনো কমেন্ট নেই।";
+                list.appendChild(empty);
                 return;
             }
-            list.innerHTML = rows.map((r) =>
-                '<div class="comment-item"><div class="d-flex justify-content-between align-items-center mb-1"><div><strong class="small text-white">' +
-                esc(r.name || "Anon") + '</strong> <span class="isp-badge ms-1">' + esc(r.isp || "ISP") +
-                '</span></div><span style="font-size:.7rem;color:#64748b;">' +
-                (r.createdAt ? new Date(r.createdAt).toLocaleString("bn-BD", { month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" }) : "") +
-                '</span></div><p class="mb-0 small" style="color:#cbd5e1;white-space:pre-wrap;">' + esc(r.comment || "") + "</p></div>"
-            ).join("");
-        }, (e) => showWarn("কমেন্ট লোড হচ্ছে না: " + e.message));
+            rows.forEach((r) => {
+                const item = document.createElement("div");
+                item.className = "comment-item";
+                const top = document.createElement("div");
+                top.className = "d-flex justify-content-between align-items-center mb-1";
+                const left = document.createElement("div");
+                const nameEl = document.createElement("strong");
+                nameEl.className = "small text-white";
+                nameEl.textContent = r.name || "Anon";
+                const ispEl = document.createElement("span");
+                ispEl.className = "isp-badge ms-1";
+                ispEl.textContent = r.isp || "ISP";
+                left.append(nameEl, ispEl);
+                const timeEl = document.createElement("span");
+                timeEl.style.cssText = "font-size:.7rem;color:#64748b;";
+                timeEl.textContent = r.createdAt
+                    ? new Date(r.createdAt).toLocaleString("bn-BD", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                    : "";
+                top.append(left, timeEl);
+                const bodyEl = document.createElement("p");
+                bodyEl.className = "mb-0 small";
+                bodyEl.style.cssText = "color:#cbd5e1;white-space:pre-wrap;";
+                bodyEl.textContent = r.comment || "";
+                item.append(top, bodyEl);
+                list.appendChild(item);
+            });
+        }, (e) => showWarn(`কমেন্ট লোড হচ্ছে না: ${e.message}`));
 
         document.getElementById("commentForm").addEventListener("submit", async (e) => {
             e.preventDefault();
@@ -296,14 +319,14 @@
             try {
                 await push(ref(db, "isp_comments"), { uid, name, isp, comment, createdAt: Date.now() });
                 document.getElementById("commentText").value = "";
-            } catch (err) { showWarn("কমেন্ট পোস্ট হচ্ছে না: " + err.message); }
+            } catch (err) { showWarn(`কমেন্ট পোস্ট হচ্ছে না: ${err.message}`); }
             finally { submitBtn.disabled = false; }
         });
 
         onAuthStateChanged(auth, (u) => {
             if (u) { uid = u.uid; submitBtn.disabled = false; renderVotes(); }
         });
-        signInAnonymously(auth).catch((e) => showWarn("Anonymous Auth error: " + e.message));
+        signInAnonymously(auth).catch((e) => showWarn(`Anonymous Auth error: ${e.message}`));
     </script>
 </body>
 </html>
