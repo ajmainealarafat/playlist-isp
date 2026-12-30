@@ -484,7 +484,7 @@
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
         import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
         import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-        import { getFirestore, collection, doc, setDoc, addDoc, onSnapshot, query, orderBy, limit, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+        import { getDatabase, ref, set, push, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAHj8MjV9Q66uWgcyx2NSjz0r4kthCCgeI",
@@ -501,113 +501,123 @@
         try { getAnalytics(app); } catch (e) {}
 
         const auth = getAuth(app);
-        const db = getFirestore(app);
-        const POLL_OPTIONS = ['smooth', 'buffering', 'down'];
+        const db = getDatabase(app);
+        const POLL_OPTIONS = ["smooth", "buffering", "down"];
 
         let currentUser = null;
         let userVoteChoice = null;
         let isChangingVote = false;
         let liveCounts = { smooth: 0, buffering: 0, down: 0 };
 
-        const warningEl = document.getElementById('firebaseWarning');
-        const submitCommentBtn = document.getElementById('submitCommentBtn');
+        const warningEl = document.getElementById("firebaseWarning");
+        const submitCommentBtn = document.getElementById("submitCommentBtn");
 
         function showWarning(msg) {
             warningEl.textContent = msg;
-            warningEl.classList.remove('d-none');
+            warningEl.classList.remove("d-none");
         }
 
         function escapeHtml(str) {
             return String(str)
-                .replace(/&/g, '&')
-                .replace(/</g, '<')
-                .replace(/>/g, '>')
-                .replace(/"/g, '"')
-                .replace(/'/g, ''');
+                .replace(/&/g, "&")
+                .replace(/</g, "<")
+                .replace(/>/g, ">")
+                .replace(/"/g, """)
+                .replace(/'/g, "'");
         }
 
         function renderPollUI() {
             const total = liveCounts.smooth + liveCounts.buffering + liveCounts.down;
-            document.getElementById('totalVotesCount').textContent = total;
+            document.getElementById("totalVotesCount").textContent = total;
             const locked = userVoteChoice !== null && !isChangingVote;
 
             POLL_OPTIONS.forEach((opt) => {
-                const btn = document.getElementById('voteBtn-' + opt);
-                const bar = document.getElementById('bar-' + opt);
-                const stats = document.getElementById('stats-' + opt);
-                const badge = document.getElementById('badge-' + opt);
+                const btn = document.getElementById("voteBtn-" + opt);
+                const bar = document.getElementById("bar-" + opt);
+                const stats = document.getElementById("stats-" + opt);
+                const badge = document.getElementById("badge-" + opt);
                 const count = liveCounts[opt];
                 const pct = total > 0 ? Math.round((count / total) * 100) : 0;
 
-                bar.style.width = pct + '%';
-                stats.textContent = pct + '% (' + count + ')';
+                bar.style.width = pct + "%";
+                stats.textContent = pct + "% (" + count + ")";
                 btn.disabled = locked || !currentUser;
-                btn.classList.remove('selected-smooth', 'selected-buffering', 'selected-down');
+                btn.classList.remove("selected-smooth", "selected-buffering", "selected-down");
 
                 if (userVoteChoice === opt) {
-                    btn.classList.add('selected-' + opt);
-                    badge.classList.remove('d-none');
+                    btn.classList.add("selected-" + opt);
+                    badge.classList.remove("d-none");
                 } else {
-                    badge.classList.add('d-none');
+                    badge.classList.add("d-none");
                 }
             });
 
-            document.getElementById('voteFeedbackBar').classList.toggle('d-none', !locked);
+            document.getElementById("voteFeedbackBar").classList.toggle("d-none", !locked);
         }
 
         async function castVote(choice) {
             if (!currentUser) return;
             try {
-                await setDoc(doc(db, 'isp_votes', currentUser.uid), { choice, updatedAt: serverTimestamp() });
+                await set(ref(db, "isp_votes/" + currentUser.uid), {
+                    choice,
+                    updatedAt: Date.now()
+                });
                 isChangingVote = false;
-                showToast('আপনার ভোট সফলভাবে সংরক্ষিত হয়েছে!');
+                showToast("আপনার ভোট সফলভাবে সংরক্ষিত হয়েছে!");
             } catch (err) {
                 console.error(err);
-                showWarning('ভোট সেভ হচ্ছে না। Firestore Database ও Rules যাচাই করুন।');
+                showWarning("ভোট সেভ হচ্ছে না। Realtime Database Rules ও Anonymous Auth যাচাই করুন।");
             }
         }
 
         POLL_OPTIONS.forEach((opt) => {
-            document.getElementById('voteBtn-' + opt).addEventListener('click', () => castVote(opt));
+            document.getElementById("voteBtn-" + opt).addEventListener("click", () => castVote(opt));
         });
 
-        document.getElementById('changeVoteBtn').addEventListener('click', () => {
+        document.getElementById("changeVoteBtn").addEventListener("click", () => {
             isChangingVote = true;
             renderPollUI();
         });
 
-        onSnapshot(collection(db, 'isp_votes'), (snapshot) => {
+        onValue(ref(db, "isp_votes"), (snapshot) => {
             const counts = { smooth: 0, buffering: 0, down: 0 };
             let myVote = null;
-            snapshot.forEach((docSnap) => {
-                const data = docSnap.data();
+            snapshot.forEach((child) => {
+                const data = child.val() || {};
                 if (counts[data.choice] !== undefined) counts[data.choice]++;
-                if (currentUser && docSnap.id === currentUser.uid) myVote = data.choice;
+                if (currentUser && child.key === currentUser.uid) myVote = data.choice;
             });
             liveCounts = counts;
             userVoteChoice = myVote;
             renderPollUI();
         }, (err) => {
             console.error(err);
-            showWarning('Firestore থেকে ভোট লোড হচ্ছে না। Firestore Database চালু করে Rules Publish করুন।');
+            showWarning("Realtime Database থেকে ভোট লোড হচ্ছে না।");
         });
 
-        onSnapshot(query(collection(db, 'isp_comments'), orderBy('createdAt', 'desc'), limit(50)), (snapshot) => {
-            const listEl = document.getElementById('commentsList');
-            document.getElementById('totalCommentsCount').textContent = snapshot.size;
-            if (snapshot.empty) {
+        onValue(query(ref(db, "isp_comments"), limitToLast(50)), (snapshot) => {
+            const listEl = document.getElementById("commentsList");
+            const items = [];
+            snapshot.forEach((child) => {
+                items.push(child.val() || {});
+            });
+            items.reverse();
+
+            document.getElementById("totalCommentsCount").textContent = items.length;
+            if (items.length === 0) {
                 listEl.innerHTML = '<div class="text-center py-3 small" style="color: var(--text-muted);">এখনও কোনো কমেন্ট নেই। প্রথম কমেন্টটি আপনি করুন!</div>';
                 return;
             }
-            let html = '';
-            snapshot.forEach((docSnap) => {
-                const data = docSnap.data();
-                const name = escapeHtml(data.name || 'Anonymous');
-                const isp = escapeHtml(data.isp || 'Unknown ISP');
-                const comment = escapeHtml(data.comment || '');
-                const timeStr = data.createdAt && data.createdAt.toDate
-                    ? data.createdAt.toDate().toLocaleString('bn-BD', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' })
-                    : 'এইমাত্র';
+
+            let html = "";
+            items.forEach((data) => {
+                const name = escapeHtml(data.name || "Anonymous");
+                const isp = escapeHtml(data.isp || "Unknown ISP");
+                const comment = escapeHtml(data.comment || "");
+                const timeStr = data.createdAt
+                    ? new Date(data.createdAt).toLocaleString("bn-BD", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
+                    : "এইমাত্র";
+
                 html += '<div class="comment-item"><div class="d-flex align-items-start gap-2"><span class="comment-avatar">' +
                     escapeHtml(name.charAt(0).toUpperCase()) +
                     '</span><div class="flex-grow-1"><div class="d-flex flex-wrap align-items-center justify-content-between gap-1 mb-1"><div class="d-flex flex-wrap align-items-center gap-2"><span class="fw-semibold small text-white">' +
@@ -617,25 +627,31 @@
             listEl.innerHTML = html;
         }, (err) => {
             console.error(err);
-            document.getElementById('commentsList').innerHTML = '<div class="text-center py-3 small text-warning">কমেন্ট লোড হচ্ছে না। Firestore Rules যাচাই করুন।</div>';
+            document.getElementById("commentsList").innerHTML = '<div class="text-center py-3 small text-warning">কমেন্ট লোড হচ্ছে না।</div>';
         });
 
-        document.getElementById('commentForm').addEventListener('submit', async (e) => {
+        document.getElementById("commentForm").addEventListener("submit", async (e) => {
             e.preventDefault();
             if (!currentUser) return;
-            const name = document.getElementById('commentName').value.trim();
-            const isp = document.getElementById('commentIsp').value.trim();
-            const comment = document.getElementById('commentText').value.trim();
+            const name = document.getElementById("commentName").value.trim();
+            const isp = document.getElementById("commentIsp").value.trim();
+            const comment = document.getElementById("commentText").value.trim();
             if (!name || !isp || !comment) return;
 
             submitCommentBtn.disabled = true;
             try {
-                await addDoc(collection(db, 'isp_comments'), { uid: currentUser.uid, name, isp, comment, createdAt: serverTimestamp() });
-                document.getElementById('commentText').value = '';
-                showToast('আপনার কমেন্ট পোস্ট হয়েছে!');
+                await push(ref(db, "isp_comments"), {
+                    uid: currentUser.uid,
+                    name,
+                    isp,
+                    comment,
+                    createdAt: Date.now()
+                });
+                document.getElementById("commentText").value = "";
+                showToast("আপনার কমেন্ট পোস্ট হয়েছে!");
             } catch (err) {
                 console.error(err);
-                showWarning('কমেন্ট পোস্ট হচ্ছে না। Anonymous Auth ও Firestore Rules যাচাই করুন।');
+                showWarning("কমেন্ট পোস্ট হচ্ছে না। Realtime Database Rules ও Anonymous Auth যাচাই করুন।");
             } finally {
                 submitCommentBtn.disabled = false;
             }
