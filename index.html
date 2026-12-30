@@ -7,8 +7,6 @@
     <meta name="description" content="দ্রুত ও ঝামেলাহীন লাইভ টিভি ও IPTV স্ট্রিমিং প্লেলিস্ট। Developed & Maintained by Ajmaine Al Arafat.">
 
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131822' stroke='%23232b3a' stroke-width='2'/%3E%3Cpath d='M25 20l20 12-20 12V20z' fill='%2310b981'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23ef4444'/%3E%3C/svg%3E">
-    <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23131822' stroke='%23232b3a' stroke-width='2'/%3E%3Cpath d='M25 20l20 12-20 12V20z' fill='%2310b981'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23ef4444'/%3E%3C/svg%3E">
-
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
@@ -18,371 +16,138 @@
             --bg-card: #131822;
             --bg-inset: #0d1118;
             --border-color: #232b3a;
-            --border-hover: #334155;
             --text-main: #f1f5f9;
             --text-muted: #94a3b8;
             --accent-emerald: #10b981;
             --accent-red: #ef4444;
             --accent-amber: #f59e0b;
         }
-
-        html, body {
-            background-color: var(--bg-body);
-            color: var(--text-main);
-            font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif;
-            overflow-x: hidden;
-        }
-
-        .app-card {
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 1rem;
-        }
-
-        .live-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.45rem;
-            padding: 0.35rem 0.85rem;
-            font-size: 0.8rem;
-            color: #e2e8f0;
-            background-color: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: 999px;
-            text-decoration: none;
-        }
-
-        .live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background-color: var(--accent-emerald);
-            display: inline-block;
-        }
-
-        .url-box {
-            background-color: var(--bg-inset);
-            border: 1px solid var(--border-color);
-            border-radius: 0.75rem;
-            padding: 0.35rem;
-        }
-
-        .url-input {
-            background: transparent !important;
-            border: none !important;
-            box-shadow: none !important;
-            color: #f8fafc !important;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.9rem;
-        }
-
-        .btn-copy {
-            background-color: var(--accent-emerald);
-            border-color: var(--accent-emerald);
-            color: #042f2e;
-            font-weight: 700;
-            border-radius: 0.55rem;
-            padding: 0.55rem 1.25rem;
-        }
-
-        .btn-copy.copied {
-            background-color: #22c55e;
-            border-color: #22c55e;
-            color: #052e16;
-        }
-
-        .btn-action {
-            background-color: var(--bg-inset);
-            border: 1px solid var(--border-color);
-            color: #e2e8f0;
-            border-radius: 0.55rem;
-            font-size: 0.875rem;
-            padding: 0.48rem 0.95rem;
-        }
-
-        .vote-option {
-            width: 100%;
-            text-align: left;
-            background-color: var(--bg-inset);
-            border: 1px solid var(--border-color);
-            border-radius: 0.75rem;
-            padding: 0.75rem 0.9rem;
-            color: var(--text-main);
-            cursor: pointer;
-        }
-
+        html, body { background: var(--bg-body); color: var(--text-main); font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Bengali", Arial, sans-serif; overflow-x: hidden; }
+        .app-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 1rem; }
+        .live-badge { display: inline-flex; align-items: center; gap: .45rem; padding: .35rem .85rem; font-size: .8rem; color: #e2e8f0; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 999px; text-decoration: none; }
+        .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent-emerald); display: inline-block; }
+        .url-box { background: var(--bg-inset); border: 1px solid var(--border-color); border-radius: .75rem; padding: .35rem; }
+        .url-input { background: transparent !important; border: none !important; box-shadow: none !important; color: #f8fafc !important; font-family: ui-monospace, monospace; font-size: .9rem; }
+        .btn-copy { background: var(--accent-emerald); border-color: var(--accent-emerald); color: #042f2e; font-weight: 700; border-radius: .55rem; padding: .55rem 1.25rem; }
+        .btn-action { background: var(--bg-inset); border: 1px solid var(--border-color); color: #e2e8f0; border-radius: .55rem; font-size: .875rem; padding: .48rem .95rem; }
+        .vote-option { width: 100%; text-align: left; background: var(--bg-inset); border: 1px solid var(--border-color); border-radius: .75rem; padding: .75rem .9rem; color: var(--text-main); cursor: pointer; }
         .vote-option:disabled { cursor: default; opacity: 1; }
         .vote-option.selected-smooth { border-color: var(--accent-emerald); }
         .vote-option.selected-buffering { border-color: var(--accent-amber); }
         .vote-option.selected-down { border-color: var(--accent-red); }
-
-        .vote-progress-track {
-            height: 6px;
-            background-color: #1e2636;
-            border-radius: 999px;
-            overflow: hidden;
-            margin-top: 0.45rem;
-        }
-
-        .vote-progress-bar { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
-        .bar-smooth { background-color: var(--accent-emerald); }
-        .bar-buffering { background-color: var(--accent-amber); }
-        .bar-down { background-color: var(--accent-red); }
-
-        .form-control-dark {
-            background-color: var(--bg-inset);
-            border: 1px solid var(--border-color);
-            color: var(--text-main);
-            border-radius: 0.6rem;
-            font-size: 0.9rem;
-        }
-
-        .form-control-dark:focus {
-            background-color: var(--bg-inset);
-            border-color: var(--accent-emerald);
-            color: #ffffff;
-            box-shadow: none;
-        }
-
-        .comment-item {
-            background-color: var(--bg-inset);
-            border: 1px solid #1e2636;
-            border-radius: 0.75rem;
-            padding: 0.85rem 1rem;
-        }
-
-        .comment-avatar {
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            background-color: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            font-weight: 700;
-            font-size: 0.85rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .isp-badge {
-            font-size: 0.7rem;
-            padding: 0.15rem 0.5rem;
-            border-radius: 999px;
-            background-color: #1c2433;
-            color: #cbd5e1;
-            border: 1px solid var(--border-color);
-        }
-
-        .platform-icon {
-            width: 34px;
-            height: 34px;
-            border-radius: 0.6rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.05rem;
-            flex-shrink: 0;
-        }
-
-        .icon-android { background-color: rgba(16, 185, 129, 0.14); color: #34d399; }
-        .icon-desktop { background-color: rgba(59, 130, 246, 0.14); color: #60a5fa; }
-        .icon-apple   { background-color: rgba(226, 232, 240, 0.12); color: #f8fafc; }
-
-        .player-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            padding: 0.65rem 0.75rem;
-            border-radius: 0.6rem;
-            background-color: var(--bg-inset);
-            border: 1px solid #1e2636;
-        }
-
-        .player-name { font-weight: 600; font-size: 0.9rem; color: var(--text-main); }
-        .player-note { font-size: 0.75rem; color: var(--text-muted); }
-        .player-tag {
-            font-size: 0.7rem;
-            padding: 0.2rem 0.5rem;
-            border-radius: 999px;
-            background-color: #1c2433;
-            color: #cbd5e1;
-        }
-
-        .step-badge {
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            background-color: rgba(16, 185, 129, 0.15);
-            color: #34d399;
-            border: 1px solid rgba(16, 185, 129, 0.35);
-            font-weight: 700;
-            font-size: 0.82rem;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .fast-toast { background-color: #131822; border: 1px solid #10b981; border-radius: 0.75rem; }
+        .vote-progress-track { height: 6px; background: #1e2636; border-radius: 999px; overflow: hidden; margin-top: .45rem; }
+        .vote-progress-bar { height: 100%; border-radius: 999px; transition: width .25s ease; }
+        .bar-smooth { background: var(--accent-emerald); }
+        .bar-buffering { background: var(--accent-amber); }
+        .bar-down { background: var(--accent-red); }
+        .form-control-dark { background: var(--bg-inset); border: 1px solid var(--border-color); color: var(--text-main); border-radius: .6rem; font-size: .9rem; }
+        .form-control-dark:focus { background: var(--bg-inset); border-color: var(--accent-emerald); color: #fff; box-shadow: none; }
+        .comment-item { background: var(--bg-inset); border: 1px solid #1e2636; border-radius: .75rem; padding: .85rem 1rem; }
+        .isp-badge { font-size: .7rem; padding: .15rem .5rem; border-radius: 999px; background: #1c2433; color: #cbd5e1; border: 1px solid var(--border-color); }
+        .player-row { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: .65rem .75rem; border-radius: .6rem; background: var(--bg-inset); border: 1px solid #1e2636; }
+        .player-tag { font-size: .7rem; padding: .2rem .5rem; border-radius: 999px; background: #1c2433; color: #cbd5e1; }
         footer a { color: #f8fafc; text-decoration: none; font-weight: 600; }
-        footer a:hover { color: var(--accent-emerald); }
     </style>
 </head>
 <body>
     <main class="container py-4 py-md-5 px-3" style="max-width: 960px;">
         <header class="text-center mb-4">
-            <a href="https://ajmaineplay.netlify.app/" target="_blank" rel="noopener noreferrer" class="live-badge mb-3">
-                <span class="live-dot"></span>
-                <span>ajmaineplay.netlify.app</span>
-            </a>
+            <a href="https://ajmaineplay.netlify.app/" class="live-badge mb-3"><span class="live-dot"></span><span>ajmaineplay.netlify.app</span></a>
             <h1 class="display-5 fw-bold mb-2 text-white">ISP Playlist</h1>
-            <p class="mb-0 mx-auto" style="max-width: 520px; color: var(--text-muted); font-size: 0.98rem;">
-                দ্রুত ও ঝামেলাহীন লাইভ টিভি ও IPTV স্ট্রিমিং প্লেলিস্ট।
-            </p>
+            <p class="mb-0" style="color: var(--text-muted);">দ্রুত ও ঝামেলাহীন লাইভ টিভি ও IPTV স্ট্রিমিং প্লেলিস্ট।</p>
         </header>
 
         <section class="app-card p-3 p-sm-4 mb-4">
-            <div class="d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-3">
                 <div>
-                    <h2 class="h6 fw-bold mb-1 d-flex align-items-center gap-2 text-white">
-                        <i class="bi bi-broadcast text-success"></i>
-                        M3U Playlist URL
-                    </h2>
+                    <h2 class="h6 fw-bold mb-1 text-white"><i class="bi bi-broadcast text-success me-1"></i> M3U Playlist URL</h2>
                     <p class="small mb-0" style="color: var(--text-muted);">লিংকটি কপি করে আপনার পছন্দের IPTV প্লেয়ারে পেস্ট করুন।</p>
                 </div>
-                <span class="badge rounded-pill px-3 py-2 fw-normal" style="background-color: var(--bg-inset); border: 1px solid var(--border-color); color: #cbd5e1;">
-                    <i class="bi bi-check2-circle text-success me-1"></i> Active
-                </span>
+                <span class="badge rounded-pill px-3 py-2" style="background: var(--bg-inset); border: 1px solid var(--border-color);"><i class="bi bi-check2-circle text-success me-1"></i> Active</span>
             </div>
-
-            <div class="url-box d-flex flex-column flex-sm-row align-items-stretch align-items-sm-center gap-2 mb-3">
-                <div class="d-flex align-items-center flex-grow-1 px-2">
-                    <i class="bi bi-link-45deg fs-5 me-1" style="color: var(--text-muted);"></i>
-                    <input type="text" id="playlistUrlInput" class="form-control url-input" value="https://ajmaineplay.netlify.app/playlist.m3u" readonly>
-                </div>
-                <button type="button" id="copyPlaylistBtn" class="btn btn-copy d-inline-flex align-items-center justify-content-center gap-2" onclick="copyPlaylistUrl()">
-                    <i class="bi bi-clipboard" id="copyIcon"></i>
-                    <span id="copyText">Copy</span>
-                </button>
+            <div class="url-box d-flex flex-column flex-sm-row gap-2 mb-3">
+                <input type="text" id="playlistUrlInput" class="form-control url-input" value="https://ajmaineplay.netlify.app/playlist.m3u" readonly>
+                <button type="button" id="copyPlaylistBtn" class="btn btn-copy" onclick="copyPlaylistUrl()"><i class="bi bi-clipboard me-1"></i><span>Copy</span></button>
             </div>
-
             <div class="d-flex flex-wrap gap-2">
-                <a href="https://ajmaineplay.netlify.app/playlist.m3u" download="playlist.m3u" class="btn btn-action d-inline-flex align-items-center gap-2">
-                    <i class="bi bi-download"></i> Download M3U
-                </a>
-                <a href="https://ajmaineplay.netlify.app/playlist.m3u" target="_blank" rel="noopener noreferrer" class="btn btn-action d-inline-flex align-items-center gap-2">
-                    <i class="bi bi-box-arrow-up-right"></i> Open Link
-                </a>
+                <a href="https://ajmaineplay.netlify.app/playlist.m3u" download="playlist.m3u" class="btn btn-action"><i class="bi bi-download me-1"></i>Download M3U</a>
+                <a href="https://ajmaineplay.netlify.app/playlist.m3u" target="_blank" rel="noopener noreferrer" class="btn btn-action"><i class="bi bi-box-arrow-up-right me-1"></i>Open Link</a>
             </div>
         </section>
 
         <section class="app-card p-3 p-sm-4 mb-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
+            <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
                 <div>
-                    <h2 class="h6 fw-bold mb-1 d-flex align-items-center gap-2 text-white">
-                        <i class="bi bi-bar-chart-line text-warning"></i>
-                        এই প্লেলিস্টটি কি আপনার ISP দিয়ে চলছে?
-                    </h2>
-                    <p class="small mb-0" style="color: var(--text-muted);">১ জন ইউজার = ১টি আসল ভোট। আপনার অভিজ্ঞতা জানান।</p>
+                    <h2 class="h6 fw-bold mb-1 text-white"><i class="bi bi-bar-chart-line text-warning me-1"></i> এই প্লেলিস্টটি কি আপনার ISP দিয়ে চলছে?</h2>
+                    <p class="small mb-0" style="color: var(--text-muted);">১ জন ইউজার = ১টি আসল ভোট।</p>
                 </div>
-                <span class="small fw-semibold px-2 py-1 rounded" style="background-color: var(--bg-inset); border: 1px solid var(--border-color); color: #cbd5e1;">
-                    মোট ভোট: <span id="totalVotesCount">0</span>
-                </span>
+                <span class="small fw-semibold px-2 py-1 rounded" style="background: var(--bg-inset); border: 1px solid var(--border-color);">মোট ভোট: <span id="totalVotesCount">0</span></span>
             </div>
 
-            <div id="firebaseWarning" class="alert alert-warning py-2 px-3 small d-none mb-3" role="alert"></div>
+            <div id="firebaseWarning" class="alert alert-warning py-2 px-3 small d-none mb-3"></div>
 
             <div class="d-flex flex-column gap-2">
                 <button type="button" class="vote-option" id="voteBtn-smooth" disabled>
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                        <span class="fw-semibold small d-flex align-items-center gap-2">
-                            <i class="bi bi-check-circle-fill text-success"></i>
-                            <span>হ্যাঁ, স্মুথলি চলছে</span>
-                            <span class="badge bg-success-subtle text-success-emphasis d-none" id="badge-smooth">আপনার ভোট</span>
-                        </span>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold small"><i class="bi bi-check-circle-fill text-success me-1"></i> হ্যাঁ, স্মুথলি চলছে <span class="badge bg-success-subtle text-success-emphasis d-none" id="badge-smooth">আপনার ভোট</span></span>
                         <span class="small fw-semibold" id="stats-smooth">0% (0)</span>
                     </div>
-                    <div class="vote-progress-track"><div class="vote-progress-bar bar-smooth" id="bar-smooth" style="width: 0%;"></div></div>
+                    <div class="vote-progress-track"><div class="vote-progress-bar bar-smooth" id="bar-smooth" style="width:0%"></div></div>
                 </button>
-
                 <button type="button" class="vote-option" id="voteBtn-buffering" disabled>
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                        <span class="fw-semibold small d-flex align-items-center gap-2">
-                            <i class="bi bi-exclamation-circle-fill text-warning"></i>
-                            <span>বাফারিং হচ্ছে</span>
-                            <span class="badge bg-warning-subtle text-warning-emphasis d-none" id="badge-buffering">আপনার ভোট</span>
-                        </span>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold small"><i class="bi bi-exclamation-circle-fill text-warning me-1"></i> বাফারিং হচ্ছে <span class="badge bg-warning-subtle text-warning-emphasis d-none" id="badge-buffering">আপনার ভোট</span></span>
                         <span class="small fw-semibold" id="stats-buffering">0% (0)</span>
                     </div>
-                    <div class="vote-progress-track"><div class="vote-progress-bar bar-buffering" id="bar-buffering" style="width: 0%;"></div></div>
+                    <div class="vote-progress-track"><div class="vote-progress-bar bar-buffering" id="bar-buffering" style="width:0%"></div></div>
                 </button>
-
                 <button type="button" class="vote-option" id="voteBtn-down" disabled>
-                    <div class="d-flex align-items-center justify-content-between gap-2">
-                        <span class="fw-semibold small d-flex align-items-center gap-2">
-                            <i class="bi bi-x-circle-fill text-danger"></i>
-                            <span>চলছে না</span>
-                            <span class="badge bg-danger-subtle text-danger-emphasis d-none" id="badge-down">আপনার ভোট</span>
-                        </span>
+                    <div class="d-flex justify-content-between align-items-center">
+                        <span class="fw-semibold small"><i class="bi bi-x-circle-fill text-danger me-1"></i> চলছে না <span class="badge bg-danger-subtle text-danger-emphasis d-none" id="badge-down">আপনার ভোট</span></span>
                         <span class="small fw-semibold" id="stats-down">0% (0)</span>
                     </div>
-                    <div class="vote-progress-track"><div class="vote-progress-bar bar-down" id="bar-down" style="width: 0%;"></div></div>
+                    <div class="vote-progress-track"><div class="vote-progress-bar bar-down" id="bar-down" style="width:0%"></div></div>
                 </button>
             </div>
 
-            <div id="voteFeedbackBar" class="d-none mt-3 pt-2 border-top d-flex flex-wrap align-items-center justify-content-between gap-2" style="border-color: var(--border-color) !important;">
-                <span class="small text-success fw-medium"><i class="bi bi-check2-all me-1"></i> আপনার ভোট লাইভ ডাটাবেসে সংরক্ষিত হয়েছে!</span>
-                <button type="button" id="changeVoteBtn" class="btn btn-sm btn-link text-decoration-none p-0" style="color: #94a3b8; font-size: 0.8rem;">ভোট পরিবর্তন করুন / Change vote</button>
+            <div id="voteFeedbackBar" class="d-none mt-3 pt-2 border-top d-flex justify-content-between align-items-center" style="border-color: var(--border-color) !important;">
+                <span class="small text-success"><i class="bi bi-check2-all me-1"></i>ভোট সংরক্ষিত হয়েছে!</span>
+                <button type="button" id="changeVoteBtn" class="btn btn-sm btn-link text-decoration-none p-0" style="color:#94a3b8;font-size:.8rem;">ভোট পরিবর্তন করুন</button>
             </div>
         </section>
 
         <section class="mb-4">
-            <div class="d-flex align-items-center justify-content-between mb-3 px-1">
-                <h2 class="h6 fw-bold mb-0 text-white">IPTV Players & Software</h2>
-                <span class="small" style="color: var(--text-muted);">Recommended Apps</span>
-            </div>
             <div class="row g-3">
                 <div class="col-12 col-md-4">
                     <div class="app-card p-3 h-100">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="platform-icon icon-android"><i class="bi bi-android2"></i></span>
-                            <div><h3 class="h6 fw-bold mb-0 text-white">Android & TV</h3><span style="font-size: 0.72rem; color: var(--text-muted);">Phones, Boxes & Smart TV</span></div>
-                        </div>
+                        <h3 class="h6 fw-bold mb-3 text-white"><i class="bi bi-android2 text-success me-1"></i> Android & TV</h3>
                         <div class="d-flex flex-column gap-2">
-                            <div class="player-row"><div><div class="player-name">TiviMate</div><div class="player-note">Best for Android TV</div></div><span class="player-tag">Top</span></div>
-                            <div class="player-row"><div><div class="player-name">OTT Navigator</div><div class="player-note">Fast EPG & modern UI</div></div><span class="player-tag">Popular</span></div>
-                            <div class="player-row"><div><div class="player-name">IPTV Smarters Pro</div><div class="player-note">Easy playlist setup</div></div><span class="player-tag">Classic</span></div>
-                            <div class="player-row"><div><div class="player-name">Televizo</div><div class="player-note">Simple & fast streaming</div></div><span class="player-tag">Light</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">TiviMate</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Android TV</div></div><span class="player-tag">Top</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">OTT Navigator</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Fast EPG</div></div><span class="player-tag">Popular</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">IPTV Smarters Pro</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Easy setup</div></div><span class="player-tag">Classic</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">Televizo</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Light UI</div></div><span class="player-tag">Light</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
                     <div class="app-card p-3 h-100">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="platform-icon icon-desktop"><i class="bi bi-laptop"></i></span>
-                            <div><h3 class="h6 fw-bold mb-0 text-white">Desktop (PC / Mac)</h3><span style="font-size: 0.72rem; color: var(--text-muted);">Windows, macOS & Linux</span></div>
-                        </div>
+                        <h3 class="h6 fw-bold mb-3 text-white"><i class="bi bi-laptop text-primary me-1"></i> Desktop</h3>
                         <div class="d-flex flex-column gap-2">
-                            <div class="player-row"><div><div class="player-name">VLC Media Player</div><div class="player-note">Network stream (Ctrl+N)</div></div><span class="player-tag">Free</span></div>
-                            <div class="player-row"><div><div class="player-name">PotPlayer</div><div class="player-note">Smooth on Windows</div></div><span class="player-tag">Fast</span></div>
-                            <div class="player-row"><div><div class="player-name">Kodi</div><div class="player-note">PVR IPTV Simple Client</div></div><span class="player-tag">Media</span></div>
-                            <div class="player-row"><div><div class="player-name">MPV</div><div class="player-note">Minimal & low RAM</div></div><span class="player-tag">Light</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">VLC Media Player</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Ctrl+N stream</div></div><span class="player-tag">Free</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">PotPlayer</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Windows</div></div><span class="player-tag">Fast</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">Kodi</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">PVR Client</div></div><span class="player-tag">Media</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">MPV</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Low RAM</div></div><span class="player-tag">Light</span></div>
                         </div>
                     </div>
                 </div>
                 <div class="col-12 col-md-4">
                     <div class="app-card p-3 h-100">
-                        <div class="d-flex align-items-center gap-2 mb-3">
-                            <span class="platform-icon icon-apple"><i class="bi bi-apple"></i></span>
-                            <div><h3 class="h6 fw-bold mb-0 text-white">Apple Devices</h3><span style="font-size: 0.72rem; color: var(--text-muted);">iPhone, iPad & Apple TV</span></div>
-                        </div>
+                        <h3 class="h6 fw-bold mb-3 text-white"><i class="bi bi-apple me-1"></i> Apple</h3>
                         <div class="d-flex flex-column gap-2">
-                            <div class="player-row"><div><div class="player-name">iPlayTV</div><div class="player-note">Great for Apple TV</div></div><span class="player-tag">TV</span></div>
-                            <div class="player-row"><div><div class="player-name">GSE Smart IPTV</div><div class="player-note">Supports M3U & EPG</div></div><span class="player-tag">Popular</span></div>
-                            <div class="player-row"><div><div class="player-name">UHF</div><div class="player-note">Clean modern interface</div></div><span class="player-tag">Modern</span></div>
-                            <div class="player-row"><div><div class="player-name">VLC</div><div class="player-note">Simple iOS streaming</div></div><span class="player-tag">Free</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">iPlayTV</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Apple TV</div></div><span class="player-tag">TV</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">GSE Smart IPTV</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">M3U & EPG</div></div><span class="player-tag">Popular</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">UHF</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">Modern UI</div></div><span class="player-tag">Modern</span></div>
+                            <div class="player-row"><div><div class="fw-semibold small">VLC</div><div class="small" style="color:var(--text-muted);font-size:.75rem;">iOS stream</div></div><span class="player-tag">Free</span></div>
                         </div>
                     </div>
                 </div>
@@ -390,101 +155,45 @@
         </section>
 
         <section class="app-card p-3 p-sm-4 mb-4">
-            <h2 class="h6 fw-bold mb-3 d-flex align-items-center gap-2 text-white"><i class="bi bi-lightning-charge text-success"></i> Quick Setup</h2>
-            <div class="row g-3">
-                <div class="col-12 col-md-4"><div class="d-flex align-items-start gap-2"><span class="step-badge">1</span><div><div class="fw-semibold small text-white">Copy URL</div><div style="font-size: 0.78rem; color: var(--text-muted);">উপরের Copy বাটনে ক্লিক করে M3U লিংক কপি করুন।</div></div></div></div>
-                <div class="col-12 col-md-4"><div class="d-flex align-items-start gap-2"><span class="step-badge">2</span><div><div class="fw-semibold small text-white">Open Player</div><div style="font-size: 0.78rem; color: var(--text-muted);">যেকোনো IPTV প্লেয়ার অ্যাপ ওপেন করুন।</div></div></div></div>
-                <div class="col-12 col-md-4"><div class="d-flex align-items-start gap-2"><span class="step-badge">3</span><div><div class="fw-semibold small text-white">Paste & Watch</div><div style="font-size: 0.78rem; color: var(--text-muted);">নতুন M3U প্লেলিস্টে লিংকটি পেস্ট করে লাইভ টিভি দেখুন।</div></div></div></div>
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h6 fw-bold mb-0 text-white"><i class="bi bi-chat-dots text-primary me-1"></i> লাইভ মতামত ও কমেন্টস</h2>
+                <span class="small fw-semibold px-2 py-1 rounded" style="background: var(--bg-inset); border: 1px solid var(--border-color);">কমেন্ট: <span id="totalCommentsCount">0</span></span>
             </div>
-        </section>
-
-        <section class="app-card p-3 p-sm-4 mb-4">
-            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-3">
-                <div>
-                    <h2 class="h6 fw-bold mb-1 d-flex align-items-center gap-2 text-white"><i class="bi bi-chat-dots text-primary"></i> লাইভ মতামত ও কমেন্টস</h2>
-                    <p class="small mb-0" style="color: var(--text-muted);">আপনার ISP-এর নাম লিখে জানান প্লেলিস্টটি কেমন চলছে।</p>
-                </div>
-                <span class="small fw-semibold px-2 py-1 rounded" style="background-color: var(--bg-inset); border: 1px solid var(--border-color); color: #cbd5e1;">কমেন্ট: <span id="totalCommentsCount">0</span></span>
-            </div>
-
             <form id="commentForm" class="mb-4">
                 <div class="row g-2 mb-2">
                     <div class="col-12 col-sm-6"><input type="text" id="commentName" class="form-control form-control-dark" placeholder="আপনার নাম" maxlength="40" required></div>
                     <div class="col-12 col-sm-6"><input type="text" id="commentIsp" class="form-control form-control-dark" placeholder="আপনার ISP নাম" maxlength="40" required></div>
                 </div>
-                <div class="mb-2"><textarea id="commentText" class="form-control form-control-dark" rows="2" placeholder="আপনার অভিজ্ঞতা লিখুন..." maxlength="300" required></textarea></div>
-                <button type="submit" id="submitCommentBtn" class="btn btn-copy btn-sm px-3 py-2 d-inline-flex align-items-center gap-2" disabled>
-                    <i class="bi bi-send-fill"></i> <span>পোস্ট করুন</span>
-                </button>
+                <textarea id="commentText" class="form-control form-control-dark mb-2" rows="2" placeholder="আপনার অভিজ্ঞতা লিখুন..." maxlength="300" required></textarea>
+                <button type="submit" id="submitCommentBtn" class="btn btn-copy btn-sm px-3 py-2" disabled><i class="bi bi-send-fill me-1"></i>পোস্ট করুন</button>
             </form>
-
-            <div id="commentsList" class="d-flex flex-column gap-2">
-                <div class="text-center py-3 small" style="color: var(--text-muted);">লোড হচ্ছে...</div>
-            </div>
+            <div id="commentsList" class="d-flex flex-column gap-2"><div class="text-center py-3 small" style="color:var(--text-muted);">লোড হচ্ছে...</div></div>
         </section>
 
         <footer class="text-center pt-3 border-top" style="border-color: var(--border-color) !important;">
-            <p class="small mb-1" style="color: var(--text-muted);">Developed & Maintained by <a href="https://ajmaineplay.netlify.app/" target="_blank" rel="noopener noreferrer">Ajmaine Al Arafat</a></p>
-            <p class="mb-0" style="font-size: 0.72rem; color: #64748b;">© <span id="currentYear"></span> Ajmaine Play. All rights reserved.</p>
+            <p class="small mb-1" style="color: var(--text-muted);">Developed & Maintained by <a href="https://ajmaineplay.netlify.app/">Ajmaine Al Arafat</a></p>
+            <p class="mb-0" style="font-size:.72rem;color:#64748b;">© <span id="currentYear"></span> Ajmaine Play.</p>
         </footer>
     </main>
 
-    <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
-        <div id="appToast" class="toast fast-toast align-items-center text-white" role="alert">
-            <div class="d-flex">
-                <div class="toast-body d-flex align-items-center gap-2 small"><i class="bi bi-check-circle-fill text-success"></i> <span id="appToastMsg">Copied!</span></div>
-                <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
-            </div>
-        </div>
-    </div>
-
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script>
-        document.getElementById('currentYear').textContent = new Date().getFullYear();
-
-        function showToast(message) {
-            document.getElementById('appToastMsg').textContent = message;
-            bootstrap.Toast.getOrCreateInstance(document.getElementById('appToast'), { delay: 2200 }).show();
-        }
-
-        let copyTimer = null;
+        document.getElementById("currentYear").textContent = new Date().getFullYear();
         function copyPlaylistUrl() {
-            const input = document.getElementById('playlistUrlInput');
-            const btn = document.getElementById('copyPlaylistBtn');
-            const icon = document.getElementById('copyIcon');
-            const text = document.getElementById('copyText');
-
+            const input = document.getElementById("playlistUrlInput");
+            const btn = document.getElementById("copyPlaylistBtn");
+            navigator.clipboard?.writeText(input.value).catch(() => {});
             input.select();
-            input.setSelectionRange(0, 99999);
-
-            try {
-                if (navigator.clipboard && window.isSecureContext) {
-                    navigator.clipboard.writeText(input.value);
-                } else {
-                    document.execCommand('copy');
-                }
-                btn.classList.add('copied');
-                icon.className = 'bi bi-check2';
-                text.textContent = 'Copied!';
-                showToast('Playlist URL copied to clipboard!');
-                clearTimeout(copyTimer);
-                copyTimer = setTimeout(() => {
-                    btn.classList.remove('copied');
-                    icon.className = 'bi bi-clipboard';
-                    text.textContent = 'Copy';
-                }, 2000);
-            } catch (err) {
-                console.error(err);
-            }
-            if (window.getSelection) window.getSelection().removeAllRanges();
+            try { document.execCommand("copy"); } catch (_) {}
+            btn.innerHTML = '<i class="bi bi-check2 me-1"></i><span>Copied!</span>';
+            setTimeout(() => { btn.innerHTML = '<i class="bi bi-clipboard me-1"></i><span>Copy</span>'; }, 1800);
         }
     </script>
 
     <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-        import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-analytics.js";
-        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-        import { getDatabase, ref, set, push, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-database.js";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+        import { getAuth, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+        import { getDatabase, ref, set, push, onValue, query, limitToLast } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-database.js";
 
         const firebaseConfig = {
             apiKey: "AIzaSyAHj8MjV9Q66uWgcyx2NSjz0r4kthCCgeI",
@@ -498,177 +207,103 @@
         };
 
         const app = initializeApp(firebaseConfig);
-        try { getAnalytics(app); } catch (e) {}
-
         const auth = getAuth(app);
         const db = getDatabase(app);
-        const POLL_OPTIONS = ["smooth", "buffering", "down"];
+        const OPTIONS = ["smooth", "buffering", "down"];
 
-        let currentUser = null;
-        let userVoteChoice = null;
-        let isChangingVote = false;
-        let liveCounts = { smooth: 0, buffering: 0, down: 0 };
+        let uid = null;
+        let myVote = null;
+        let changing = false;
+        let counts = { smooth: 0, buffering: 0, down: 0 };
 
-        const warningEl = document.getElementById("firebaseWarning");
-        const submitCommentBtn = document.getElementById("submitCommentBtn");
+        const warnEl = document.getElementById("firebaseWarning");
+        const submitBtn = document.getElementById("submitCommentBtn");
+        const showWarn = (m) => { warnEl.textContent = m; warnEl.classList.remove("d-none"); };
+        const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&":"&","<":"<",">":">",'"':""","'":"'" }[c]));
 
-        function showWarning(msg) {
-            warningEl.textContent = msg;
-            warningEl.classList.remove("d-none");
-        }
-
-        function escapeHtml(str) {
-            return String(str)
-                .replace(/&/g, "&")
-                .replace(/</g, "<")
-                .replace(/>/g, ">")
-                .replace(/"/g, """)
-                .replace(/'/g, "'");
-        }
-
-        function renderPollUI() {
-            const total = liveCounts.smooth + liveCounts.buffering + liveCounts.down;
+        function renderVotes() {
+            const total = counts.smooth + counts.buffering + counts.down;
             document.getElementById("totalVotesCount").textContent = total;
-            const locked = userVoteChoice !== null && !isChangingVote;
+            const locked = myVote !== null && !changing;
 
-            POLL_OPTIONS.forEach((opt) => {
+            OPTIONS.forEach((opt) => {
                 const btn = document.getElementById("voteBtn-" + opt);
-                const bar = document.getElementById("bar-" + opt);
-                const stats = document.getElementById("stats-" + opt);
-                const badge = document.getElementById("badge-" + opt);
-                const count = liveCounts[opt];
-                const pct = total > 0 ? Math.round((count / total) * 100) : 0;
-
-                bar.style.width = pct + "%";
-                stats.textContent = pct + "% (" + count + ")";
-                btn.disabled = locked || !currentUser;
+                const c = counts[opt];
+                const pct = total ? Math.round((c / total) * 100) : 0;
+                document.getElementById("bar-" + opt).style.width = pct + "%";
+                document.getElementById("stats-" + opt).textContent = pct + "% (" + c + ")";
+                btn.disabled = locked || !uid;
                 btn.classList.remove("selected-smooth", "selected-buffering", "selected-down");
-
-                if (userVoteChoice === opt) {
-                    btn.classList.add("selected-" + opt);
-                    badge.classList.remove("d-none");
-                } else {
-                    badge.classList.add("d-none");
-                }
+                const badge = document.getElementById("badge-" + opt);
+                if (myVote === opt) { btn.classList.add("selected-" + opt); badge.classList.remove("d-none"); }
+                else badge.classList.add("d-none");
             });
-
             document.getElementById("voteFeedbackBar").classList.toggle("d-none", !locked);
         }
 
-        async function castVote(choice) {
-            if (!currentUser) return;
-            try {
-                await set(ref(db, "isp_votes/" + currentUser.uid), {
-                    choice,
-                    updatedAt: Date.now()
-                });
-                isChangingVote = false;
-                showToast("আপনার ভোট সফলভাবে সংরক্ষিত হয়েছে!");
-            } catch (err) {
-                console.error(err);
-                showWarning("ভোট সেভ হচ্ছে না। Realtime Database Rules ও Anonymous Auth যাচাই করুন।");
-            }
-        }
-
-        POLL_OPTIONS.forEach((opt) => {
-            document.getElementById("voteBtn-" + opt).addEventListener("click", () => castVote(opt));
-        });
-
-        document.getElementById("changeVoteBtn").addEventListener("click", () => {
-            isChangingVote = true;
-            renderPollUI();
-        });
-
-        onValue(ref(db, "isp_votes"), (snapshot) => {
-            const counts = { smooth: 0, buffering: 0, down: 0 };
-            let myVote = null;
-            snapshot.forEach((child) => {
-                const data = child.val() || {};
-                if (counts[data.choice] !== undefined) counts[data.choice]++;
-                if (currentUser && child.key === currentUser.uid) myVote = data.choice;
+        OPTIONS.forEach((opt) => {
+            document.getElementById("voteBtn-" + opt).addEventListener("click", async () => {
+                if (!uid) return;
+                try {
+                    await set(ref(db, "isp_votes/" + uid), { choice: opt, updatedAt: Date.now() });
+                    changing = false;
+                } catch (e) { showWarn("ভোট সেভ হচ্ছে না: " + e.message); }
             });
-            liveCounts = counts;
-            userVoteChoice = myVote;
-            renderPollUI();
-        }, (err) => {
-            console.error(err);
-            showWarning("Realtime Database থেকে ভোট লোড হচ্ছে না।");
         });
 
-        onValue(query(ref(db, "isp_comments"), limitToLast(50)), (snapshot) => {
-            const listEl = document.getElementById("commentsList");
-            const items = [];
-            snapshot.forEach((child) => {
-                items.push(child.val() || {});
-            });
-            items.reverse();
+        document.getElementById("changeVoteBtn").addEventListener("click", () => { changing = true; renderVotes(); });
 
-            document.getElementById("totalCommentsCount").textContent = items.length;
-            if (items.length === 0) {
-                listEl.innerHTML = '<div class="text-center py-3 small" style="color: var(--text-muted);">এখনও কোনো কমেন্ট নেই। প্রথম কমেন্টটি আপনি করুন!</div>';
+        onValue(ref(db, "isp_votes"), (snap) => {
+            const next = { smooth: 0, buffering: 0, down: 0 };
+            let mine = null;
+            snap.forEach((ch) => {
+                const v = ch.val() || {};
+                if (next[v.choice] !== undefined) next[v.choice]++;
+                if (uid && ch.key === uid) mine = v.choice;
+            });
+            counts = next;
+            myVote = mine;
+            renderVotes();
+        }, (e) => showWarn("ভোট লোড হচ্ছে না: " + e.message));
+
+        onValue(query(ref(db, "isp_comments"), limitToLast(50)), (snap) => {
+            const rows = [];
+            snap.forEach((ch) => rows.push(ch.val() || {}));
+            rows.reverse();
+            document.getElementById("totalCommentsCount").textContent = rows.length;
+            const list = document.getElementById("commentsList");
+            if (!rows.length) {
+                list.innerHTML = '<div class="text-center py-3 small" style="color:var(--text-muted);">এখনও কোনো কমেন্ট নেই।</div>';
                 return;
             }
-
-            let html = "";
-            items.forEach((data) => {
-                const name = escapeHtml(data.name || "Anonymous");
-                const isp = escapeHtml(data.isp || "Unknown ISP");
-                const comment = escapeHtml(data.comment || "");
-                const timeStr = data.createdAt
-                    ? new Date(data.createdAt).toLocaleString("bn-BD", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" })
-                    : "এইমাত্র";
-
-                html += '<div class="comment-item"><div class="d-flex align-items-start gap-2"><span class="comment-avatar">' +
-                    escapeHtml(name.charAt(0).toUpperCase()) +
-                    '</span><div class="flex-grow-1"><div class="d-flex flex-wrap align-items-center justify-content-between gap-1 mb-1"><div class="d-flex flex-wrap align-items-center gap-2"><span class="fw-semibold small text-white">' +
-                    name + '</span><span class="isp-badge">' + isp + '</span></div><span style="font-size: 0.7rem; color: #64748b;">' +
-                    timeStr + '</span></div><p class="mb-0 small" style="color: #cbd5e1; white-space: pre-wrap;">' + comment + '</p></div></div></div>';
-            });
-            listEl.innerHTML = html;
-        }, (err) => {
-            console.error(err);
-            document.getElementById("commentsList").innerHTML = '<div class="text-center py-3 small text-warning">কমেন্ট লোড হচ্ছে না।</div>';
-        });
+            list.innerHTML = rows.map((r) =>
+                '<div class="comment-item"><div class="d-flex justify-content-between align-items-center mb-1"><div><strong class="small text-white">' +
+                esc(r.name || "Anon") + '</strong> <span class="isp-badge ms-1">' + esc(r.isp || "ISP") +
+                '</span></div><span style="font-size:.7rem;color:#64748b;">' +
+                (r.createdAt ? new Date(r.createdAt).toLocaleString("bn-BD", { month:"short", day:"numeric", hour:"2-digit", minute:"2-digit" }) : "") +
+                '</span></div><p class="mb-0 small" style="color:#cbd5e1;white-space:pre-wrap;">' + esc(r.comment || "") + "</p></div>"
+            ).join("");
+        }, (e) => showWarn("কমেন্ট লোড হচ্ছে না: " + e.message));
 
         document.getElementById("commentForm").addEventListener("submit", async (e) => {
             e.preventDefault();
-            if (!currentUser) return;
+            if (!uid) return;
             const name = document.getElementById("commentName").value.trim();
             const isp = document.getElementById("commentIsp").value.trim();
             const comment = document.getElementById("commentText").value.trim();
             if (!name || !isp || !comment) return;
-
-            submitCommentBtn.disabled = true;
+            submitBtn.disabled = true;
             try {
-                await push(ref(db, "isp_comments"), {
-                    uid: currentUser.uid,
-                    name,
-                    isp,
-                    comment,
-                    createdAt: Date.now()
-                });
+                await push(ref(db, "isp_comments"), { uid, name, isp, comment, createdAt: Date.now() });
                 document.getElementById("commentText").value = "";
-                showToast("আপনার কমেন্ট পোস্ট হয়েছে!");
-            } catch (err) {
-                console.error(err);
-                showWarning("কমেন্ট পোস্ট হচ্ছে না। Realtime Database Rules ও Anonymous Auth যাচাই করুন।");
-            } finally {
-                submitCommentBtn.disabled = false;
-            }
+            } catch (err) { showWarn("কমেন্ট পোস্ট হচ্ছে না: " + err.message); }
+            finally { submitBtn.disabled = false; }
         });
 
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                currentUser = user;
-                submitCommentBtn.disabled = false;
-                renderPollUI();
-            }
+        onAuthStateChanged(auth, (u) => {
+            if (u) { uid = u.uid; submitBtn.disabled = false; renderVotes(); }
         });
-
-        signInAnonymously(auth).catch((err) => {
-            console.error(err);
-            showWarning('Firebase Console → Authentication → Sign-in method থেকে "Anonymous" চালু করুন।');
-        });
+        signInAnonymously(auth).catch((e) => showWarn("Anonymous Auth error: " + e.message));
     </script>
 </body>
 </html>
