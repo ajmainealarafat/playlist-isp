@@ -1,73 +1,73 @@
 #EXTM3U
 #EXTINF:-1 tvg-id="T-SPORTS" tvg-name="T SPORTS" tvg-logo="http://10.9.9.10/assets/images/T%20Sports.png" group-title="ISP Live TV",T SPORTS
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/T-SPORTS/embed.html
-http://10.9.9.10:8080/T-SPORTS/index.fmp4.m3u8?token=07b493f6967ee750c7cb348163943e2ceac15580-af199ca46e2f1775d0ab5eeda1a4e730-1798666849-1798656049
+http://10.9.9.10:8080/T-SPORTS/index.fmp4.m3u8?token=f9c830174fd7d37734076040049c902fbbc31747-6df454233b68e4e7d9bde6c3bc0f1d4d-1798668363-1798657563
 #EXTINF:-1 tvg-id="STAR-SPORTS-1" tvg-name="STAR SPORTS 1" tvg-logo="http://10.9.9.10/assets/images/Star%20Sports%201%20.png" group-title="ISP Live TV",STAR SPORTS 1
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/STAR-SPORTS-1/embed.html
-http://10.9.9.10:8080/STAR-SPORTS-1/index.fmp4.m3u8?token=56107b042e50b27f9aaea43ec79ad3db08aee07a-fcb629bb3edc26ef79a0dd96a5e49236-1798666850-1798656050
+http://10.9.9.10:8080/STAR-SPORTS-1/index.fmp4.m3u8?token=ca4e48af25117c0708cac4c3199b3040e46936dd-f676a0e2c7ad079aa3f3a10e4aa2c8e1-1798668364-1798657564
 #EXTINF:-1 tvg-id="STAR-SPORTS-2" tvg-name="STAR SPORTS 2" tvg-logo="http://10.9.9.10/assets/images/Star%20Sports%202%20.png" group-title="ISP Live TV",STAR SPORTS 2
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/STAR-SPORTS-2/embed.html
-http://10.9.9.10:8080/STAR-SPORTS-2/index.fmp4.m3u8?token=bb16fa5cdaa39f7d3ac2dddf6238b391a40245ba-c6e1a454197a85b373d7b9ea6e4c7197-1798666851-1798656051
+http://10.9.9.10:8080/STAR-SPORTS-2/index.fmp4.m3u8?token=6a35bfb9a51fe4bff034d5101189a5638db4ffcf-cbde20a37fe92d326196f2b48cb708d4-1798668364-1798657564
 #EXTINF:-1 tvg-id="STAR-SPORTS-SELECT-1" tvg-name="STAR SPORTS SELECT 1" tvg-logo="http://10.9.9.10/assets/images/StarSports%20Select%201%20.png" group-title="ISP Live TV",STAR SPORTS SELECT 1
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/STAR-SPORTS-SELECT-1/embed.html
-http://10.9.9.10:8080/STAR-SPORTS-SELECT-1/index.fmp4.m3u8?token=2d9a934512df1b2239aaccea4859c59992c630a6-3071bcf3f24950f1472dc67af0609732-1798666851-1798656051
+http://10.9.9.10:8080/STAR-SPORTS-SELECT-1/index.fmp4.m3u8?token=e77461a119e9ec9490edd0a75e1e95b3ffd9f3c6-e1ba24ef04c1be066088eb33bc975ac3-1798668365-1798657565
 #EXTINF:-1 tvg-id="STAR-SPORTS-SELECT-2" tvg-name="STAR SPORTS SELECT 2" tvg-logo="http://10.9.9.10/assets/images/Star%20Sports%20Select%202%20.png" group-title="ISP Live TV",STAR SPORTS SELECT 2
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/STAR-SPORTS-SELECT-2/embed.html
-http://10.9.9.10:8080/STAR-SPORTS-SELECT-2/index.fmp4.m3u8?token=f86a968adffbb22069be5c9ddf89e0e45f1232ae-390bcaf414def57cbd18328a5b9dc25b-1798666852-1798656052
+http://10.9.9.10:8080/STAR-SPORTS-SELECT-2/index.fmp4.m3u8?token=522d355cf715fd82c18aec23a0a4d171ba310695-0495b141585e8d970a779ef6b48c8fa2-1798668365-1798657565
 #EXTINF:-1 tvg-id="SONY-TEN-1" tvg-name="SONY TEN 1" tvg-logo="http://10.9.9.10/assets/images/Sony%20Ten%201%20HD.png" group-title="ISP Live TV",SONY TEN 1
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/SONY-TEN-1/embed.html
-http://10.9.9.10:8080/SONY-TEN-1/index.fmp4.m3u8?token=d024867f91cf365f10c5d455e21feac400746f21-ba5fd1c3f0b83aeae38591ba2bc09303-1798666852-1798656052
+http://10.9.9.10:8080/SONY-TEN-1/index.fmp4.m3u8?token=cbfd0fbaa9cd69cae246bea12da689030d14b510-4556012c2977b94819b3bdda6998576a-1798668366-1798657566
 #EXTINF:-1 tvg-id="SONY-TEN-2" tvg-name="SONY TEN 2" tvg-logo="http://10.9.9.10/assets/images/Sony%20Ten%202%20HD.png" group-title="ISP Live TV",SONY TEN 2
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/SONY-TEN-2/embed.html
-http://10.9.9.10:8080/SONY-TEN-2/index.fmp4.m3u8?token=74eca86c9dcfe18623eab9e424dcc2cc37063efc-75c08b781fd27baded1445ffb9fa429c-1798666853-1798656053
+http://10.9.9.10:8080/SONY-TEN-2/index.fmp4.m3u8?token=6befc98d33b5650cd20a28841346d1f73f9980b0-732df1ad7205f4a550411814bca4445d-1798668366-1798657566
 #EXTINF:-1 tvg-id="SONY-TEN-3" tvg-name="SONY TEN 3" tvg-logo="http://10.9.9.10/assets/images/Sony%20Ten%203%20HD.png" group-title="ISP Live TV",SONY TEN 3
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/SONY-TEN-3/embed.html
-http://10.9.9.10:8080/SONY-TEN-3/index.fmp4.m3u8?token=6b74fffc61861091ba68b738e16aa5d2e44421dc-207c9d1000da0af6ccf125a5bb4bb828-1798666853-1798656053
+http://10.9.9.10:8080/SONY-TEN-3/index.fmp4.m3u8?token=5ce3d56f36a604945a776dd533b98f81c6302b3e-387e3fde2d6cbad9c4964099952b28b4-1798668367-1798657567
 #EXTINF:-1 tvg-id="SOMOY-TV" tvg-name="SOMOY TV" tvg-logo="http://10.9.9.10/assets/images/Somoy%20TV.png" group-title="ISP Live TV",SOMOY TV
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/SOMOY-TV/embed.html
-http://10.9.9.10:8080/SOMOY-TV/index.fmp4.m3u8?token=a91237f4c10d27b980d77857b9f36c797f63f855-14c149468946ab6e837741ea91bf906a-1798666854-1798656054
+http://10.9.9.10:8080/SOMOY-TV/index.fmp4.m3u8?token=515a8bcd7308735511d591399124b3f639160cb0-6e521c6b55366ea8e3ffba775a500a64-1798668367-1798657567
 #EXTINF:-1 tvg-id="JAMUNA-TV" tvg-name="JAMUNA TV" tvg-logo="http://10.9.9.10/assets/images/Jamuna%20Tv.png" group-title="ISP Live TV",JAMUNA TV
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/JAMUNA-TV/embed.html
-http://10.9.9.10:8080/JAMUNA-TV/index.fmp4.m3u8?token=0feeae7f42e925b0435814a7a088deea7f975c97-7018b478de8e8d26097250ab4a162a9d-1798666854-1798656054
+http://10.9.9.10:8080/JAMUNA-TV/index.fmp4.m3u8?token=94103fbc55a80cb696a6484b23afd8f30e57fbe2-1c161954b8e48af444cfed45b9350176-1798668368-1798657568
 #EXTINF:-1 tvg-id="EKATTOR-TV" tvg-name="EKATTOR TV" tvg-logo="http://10.9.9.10/assets/images/Ekattur.png" group-title="ISP Live TV",EKATTOR TV
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/EKATTOR-TV/embed.html
-http://10.9.9.10:8080/EKATTOR-TV/index.fmp4.m3u8?token=4eecb4ba5c7fa1694a100faf272c96cf11fd1c4c-4d6964dcf61f9210511d2b20af41f765-1798666855-1798656055
+http://10.9.9.10:8080/EKATTOR-TV/index.fmp4.m3u8?token=c9417f1d921772f16b9fe03f7de89ff620daeb3d-35213e4731ab4f3f6242fa0ae4946aee-1798668368-1798657568
 #EXTINF:-1 tvg-id="BTV-NAATIONAL" tvg-name="BTV NAATIONAL" tvg-logo="http://10.9.9.10/assets/images/BTV.png" group-title="ISP Live TV",BTV NAATIONAL
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/BTV-NAATIONAL/embed.html
-http://10.9.9.10:8080/BTV-NAATIONAL/index.fmp4.m3u8?token=e9d28654c8ef5528729e333ea8700ee9ff5420d8-fe88b8f550e0064f58849ddcc4e3d63b-1798666856-1798656056
+http://10.9.9.10:8080/BTV-NAATIONAL/index.fmp4.m3u8?token=915645cdff2bf7a18300353583e5a4c2e6434783-3b4ae6b6ee50af9db5f67e61010e9763-1798668370-1798657570
 #EXTINF:-1 tvg-id="ATN-BANGLA" tvg-name="ATN BANGLA" tvg-logo="http://10.9.9.10/assets/images/ATN%20Bangla.png" group-title="ISP Live TV",ATN BANGLA
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/ATN-BANGLA/embed.html
-http://10.9.9.10:8080/ATN-BANGLA/index.fmp4.m3u8?token=f854c9a1616ada08a97dd71d5c34c9bd2cf60a9e-dc8dc47c51f97a48cf91b41a5eea51d0-1798666856-1798656056
+http://10.9.9.10:8080/ATN-BANGLA/index.fmp4.m3u8?token=ab116579c43e2103ba11c419fd44a22a35da85fa-39bb184d3c9465752a5da07a7ac1de06-1798668370-1798657570
 #EXTINF:-1 tvg-id="CHANNEL-I" tvg-name="CHANNEL I" tvg-logo="http://10.9.9.10/assets/images/Channel%20i%20.png" group-title="ISP Live TV",CHANNEL I
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/CHANNEL-I/embed.html
-http://10.9.9.10:8080/CHANNEL-I/index.fmp4.m3u8?token=064eeda39d2ed57f31081bd84336548664a8d9bf-0e0908dac19e49d3be4b1248ba50f86e-1798666857-1798656057
+http://10.9.9.10:8080/CHANNEL-I/index.fmp4.m3u8?token=df52e7480fcd7d17345215a808d15d10c771fcc6-6cb9e316599714e696c48bba12f077fd-1798668371-1798657571
 #EXTINF:-1 tvg-id="STAR-JALSHA" tvg-name="STAR JALSHA" tvg-logo="http://10.9.9.10/assets/images/Star%20Jalsha.png" group-title="ISP Live TV",STAR JALSHA
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/STAR-JALSHA/embed.html
-http://10.9.9.10:8080/STAR-JALSHA/index.fmp4.m3u8?token=1c1c7815d2e8363a18b2a88f04d99786b06d3d20-e2ee8230134af9d08542444fc5658586-1798666858-1798656058
+http://10.9.9.10:8080/STAR-JALSHA/index.fmp4.m3u8?token=d98386f8542139753cc071c22fa566cc5d0d6a3c-9d991e511412dd1ce3b889a7ec1e64a3-1798668373-1798657573
 #EXTINF:-1 tvg-id="JALSHA-MOVIES" tvg-name="JALSHA MOVIES" tvg-logo="http://10.9.9.10/assets/images/Jalsha%20Movies.png" group-title="ISP Live TV",JALSHA MOVIES
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/JALSHA-MOVIES/embed.html
-http://10.9.9.10:8080/JALSHA-MOVIES/index.fmp4.m3u8?token=be4b5b557dfef93ed8802aa1a360e928939cd6d8-f52ccd4b2d0c13a1f531f49b3eac0535-1798666859-1798656059
+http://10.9.9.10:8080/JALSHA-MOVIES/index.fmp4.m3u8?token=d8b6e9d279e61a13efbe1d16a743b4723124521a-e3f22e37ca7b8def6330aec1efbbaf04-1798668373-1798657573
 #EXTINF:-1 tvg-id="ZEE-BANGLA" tvg-name="ZEE BANGLA" tvg-logo="http://10.9.9.10/assets/images/Zee%20Bangla.png" group-title="ISP Live TV",ZEE BANGLA
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/ZEE-BANGLA/embed.html
-http://10.9.9.10:8080/ZEE-BANGLA/index.fmp4.m3u8?token=f1aa8676ac86ec08f41a880eb4b57ec808d4c8c2-2c0d18081aa0141efc433a88ad7eded5-1798666859-1798656059
+http://10.9.9.10:8080/ZEE-BANGLA/index.fmp4.m3u8?token=8900574fa75bbbcd7d2d6d504efd22e97e068047-6e6ae9f492d02a29a59bd3793226644b-1798668374-1798657574
 #EXTINF:-1 tvg-id="SONY-TV" tvg-name="SONY TV" tvg-logo="http://10.9.9.10/assets/images/Sony%20Entertainment.png" group-title="ISP Live TV",SONY TV
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/SONY-TV/embed.html
-http://10.9.9.10:8080/SONY-TV/index.fmp4.m3u8?token=e4f7fd101613a908baca0172f3003e046951b400-03bb943dbfea1240d12efd0f19fee9b2-1798666860-1798656060
+http://10.9.9.10:8080/SONY-TV/index.fmp4.m3u8?token=5913397cf33269c2dcecbab9dd2b1292ef94a112-020c596a3300db977fb47af36885a3d9-1798668374-1798657574
 #EXTINF:-1 tvg-id="STAR-GOLD" tvg-name="STAR GOLD" tvg-logo="http://10.9.9.10/assets/images/Star%20Gold.png" group-title="ISP Live TV",STAR GOLD
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/STAR-GOLD/embed.html
-http://10.9.9.10:8080/STAR-GOLD/index.fmp4.m3u8?token=c8b8a70cba3e0127a62bb06b4d9433afb23204e3-a077c3176de645bf9eb264a0382a2f28-1798666861-1798656061
+http://10.9.9.10:8080/STAR-GOLD/index.fmp4.m3u8?token=c1a7faeedd9d9a43b1193b7fe934c04a219942b3-a118b8c74d1fb3e1db771bb39c57e484-1798668375-1798657575
 #EXTINF:-1 tvg-id="ZEE-CINEMA" tvg-name="ZEE CINEMA" tvg-logo="http://10.9.9.10/assets/images/Zee%20Cinema%20HD%20.png" group-title="ISP Live TV",ZEE CINEMA
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/ZEE-CINEMA/embed.html
-http://10.9.9.10:8080/ZEE-CINEMA/index.fmp4.m3u8?token=f0f59ed86ae12c9f665526315e9a9b85a4825989-c8cc7a605ba1e6298ac7c43c4c215270-1798666862-1798656062
+http://10.9.9.10:8080/ZEE-CINEMA/index.fmp4.m3u8?token=b1c93f2a0ca108c13aba3b51a5059c7301600274-4a0efdd9192f9e56321a8752ead32a4d-1798668376-1798657576
 #EXTINF:-1 tvg-id="ZEE-TV" tvg-name="ZEE TV" tvg-logo="http://10.9.9.10/assets/images/Zee%20TV%20.png" group-title="ISP Live TV",ZEE TV
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/ZEE-TV/embed.html
-http://10.9.9.10:8080/ZEE-TV/index.fmp4.m3u8?token=44b37f37da397574c434abf82edf3dd8ddf2982f-c6c66091fa3bb04b7ef0932994e01ec4-1798666862-1798656062
+http://10.9.9.10:8080/ZEE-TV/index.fmp4.m3u8?token=ef586f2da8a5cf2022af0a9063ef34e8e531229f-7e7a94fbabcbd8ed0d3bb120e42d0143-1798668376-1798657576
 #EXTINF:-1 tvg-id="DISCOVERY-BANGLA" tvg-name="DISCOVERY BANGLA" tvg-logo="http://10.9.9.10/assets/images/Discovery.png" group-title="ISP Live TV",DISCOVERY BANGLA
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/DISCOVERY-BANGLA/embed.html
-http://10.9.9.10:8080/DISCOVERY-BANGLA/index.fmp4.m3u8?token=16b5da83154826606a5cf15e7e5d884086312907-a5abffad041a54f9f8fa867a763034c2-1798666863-1798656063
+http://10.9.9.10:8080/DISCOVERY-BANGLA/index.fmp4.m3u8?token=0bc78d6c1569f4538623ca256d294bf6509d949b-fe9507bf24b541899e0b6d6378572121-1798668378-1798657578
 #EXTINF:-1 tvg-id="NAT-GEO" tvg-name="NAT GEO" tvg-logo="http://10.9.9.10/assets/images/National%20Geography.png" group-title="ISP Live TV",NAT GEO
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/NAT-GEO/embed.html
-http://10.9.9.10:8080/NAT-GEO/index.fmp4.m3u8?token=d4ea54bd5dca25d6bc11e07213b57d82c7c828a4-65e0bb8220a562c93e8755c1fae14288-1798666864-1798656064
+http://10.9.9.10:8080/NAT-GEO/index.fmp4.m3u8?token=74519e117953e34e83ec34c9df80188cb8e73a57-e47975cb48e0ba6e99b0186dbf50f16a-1798668378-1798657578
 #EXTINF:-1 tvg-id="BBC-NEWS" tvg-name="BBC NEWS" tvg-logo="http://10.9.9.10/assets/images/BBC%20World.png" group-title="ISP Live TV",BBC NEWS
 #EXTVLCOPT:http-referrer=http://10.9.9.10:8080/BBC-NEWS/embed.html
-http://10.9.9.10:8080/BBC-NEWS/index.fmp4.m3u8?token=4d5648fb907e286aff6bf8c555f945b2f70ca39a-9620d3a8504f5ab15a030dff5903c2f6-1798666864-1798656064
+http://10.9.9.10:8080/BBC-NEWS/index.fmp4.m3u8?token=8df3610f7df47a95f85761f3b29f9475b736d4ec-3e065f12cc35c5078cbb5593f3ea38f3-1798668378-1798657578
