@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="bn" data-bs-theme="dark">
+<html lang="bn" data-bs-theme="light">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ISP Playlist | Ajmaine Play</title>
 <meta name="description" content="দ্রুত ও ঝামেলাহীন লাইভ টিভি ও IPTV স্ট্রিমিং প্লেলিস্ট। Developed & Maintained by Ajmaine Al Arafat.">
-<meta name="theme-color" content="#070b18">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230d152b'/%3E%3Cpath d='M25 20l20 12-20 12V20z' fill='%2338bdf8'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23f43f5e'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f172a'/%3E%3Cpath d='M25 20l20 12-20 12V20z' fill='%2338bdf8'/%3E%3Ccircle cx='46' cy='18' r='5' fill='%23ef4444'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
@@ -14,374 +14,330 @@
 <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 <style>
 :root{
-  --bg:#070b18;
-  --surface:rgba(16,24,48,.78);
-  --surface-solid:#101830;
-  --inset:rgba(9,14,30,.85);
-  --line:rgba(148,163,184,.16);
-  --line-hover:rgba(56,189,248,.48);
-  --text:#f1f5f9;
-  --muted:#94a3b8;
-  --accent:#38bdf8;
-  --accent-2:#6366f1;
-  --success:#10b981;
-  --warning:#f59e0b;
-  --danger:#f43f5e;
+  --bg:#f8fafc;
+  --surface:#ffffff;
+  --inset:#f1f5f9;
+  --line:#e2e8f0;
+  --text:#0f172a;
+  --muted:#475569;
+  --accent:#0284c7;
+  --accent-soft:#e0f2fe;
+  --ok:#059669;
+  --warn:#d97706;
+  --bad:#dc2626;
 }
 *{box-sizing:border-box}
 body{
+  margin:0;
   background:var(--bg);
-  background-image:
-    radial-gradient(900px 480px at 10% -8%, rgba(56,189,248,.16), transparent 65%),
-    radial-gradient(750px 420px at 95% 8%, rgba(99,102,241,.14), transparent 65%),
-    radial-gradient(600px 400px at 50% 100%, rgba(16,185,129,.08), transparent 70%);
-  background-attachment:fixed;
   color:var(--text);
   font-family:"Hind Siliguri",system-ui,-apple-system,sans-serif;
-  min-height:100vh;
+  -webkit-font-smoothing:antialiased;
 }
 h1,h2,h3,h4,.btn,.font-display{font-family:"Sora","Hind Siliguri",sans-serif}
-h1{
-  font-size:clamp(2.3rem,7.5vw,4rem);
-  font-weight:800;
-  letter-spacing:-.035em;
-  line-height:1.08;
-  background:linear-gradient(120deg,#ffffff 0%,#bae6fd 55%,#818cf8 100%);
-  -webkit-background-clip:text;
-  -webkit-text-fill-color:transparent;
+.wrap{
+  width:100%;
+  max-width:none;
+  padding-left:clamp(1rem,3vw,2.75rem);
+  padding-right:clamp(1rem,3vw,2.75rem);
 }
-.muted{color:var(--muted)}
-.glass-card{
+.topbar{
   background:var(--surface);
-  backdrop-filter:blur(14px);
-  -webkit-backdrop-filter:blur(14px);
-  border:1px solid var(--line);
-  border-radius:1.25rem;
-  box-shadow:0 20px 50px -28px rgba(0,0,0,.85);
-  transition:border-color .25s ease, transform .25s ease;
+  border-bottom:1px solid var(--line);
+  position:sticky;
+  top:0;
+  z-index:1020;
 }
-.glass-card.signal{
-  position:relative;
-  overflow:hidden;
-  padding-top:2.1rem!important;
-}
-.signal::before{
-  content:"";
-  position:absolute;
-  inset:0 0 auto;
-  height:5px;
-  background:linear-gradient(90deg,#e2e8f0 0 14.28%,#facc15 0 28.56%,#38bdf8 0 42.84%,#22c55e 0 57.12%,#e879f9 0 71.4%,#f43f5e 0 85.68%,#6366f1 0);
-}
-.live-pill{
-  display:inline-flex;
-  align-items:center;
-  gap:.5rem;
-  padding:.35rem .9rem;
-  font-size:.82rem;
-  font-weight:600;
-  background:rgba(16,24,48,.85);
-  border:1px solid var(--line);
-  border-radius:999px;
-  color:var(--text);
-  text-decoration:none;
-  transition:.2s ease;
-}
-.live-pill:hover{border-color:var(--accent);color:var(--accent)}
-.dot{
+.live-dot{
   width:8px;height:8px;border-radius:50%;
-  background:var(--danger);
-  box-shadow:0 0 0 0 rgba(244,63,94,.7);
-  animation:pulse 1.8s infinite;
+  background:var(--bad);
+  display:inline-block;
 }
-@keyframes pulse{
-  0%{box-shadow:0 0 0 0 rgba(244,63,94,.65)}
-  70%{box-shadow:0 0 0 8px rgba(244,63,94,0)}
-  100%{box-shadow:0 0 0 0 rgba(244,63,94,0)}
+.panel{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:14px;
+}
+.signal-bar{
+  height:4px;
+  background:linear-gradient(90deg,#e2e8f0 0 14.28%,#eab308 0 28.56%,#06b6d4 0 42.84%,#22c55e 0 57.12%,#d946ef 0 71.4%,#ef4444 0 85.68%,#2563eb 0);
+  border-radius:14px 14px 0 0;
 }
 .inset{
   background:var(--inset);
   border:1px solid var(--line);
-  border-radius:.9rem;
+  border-radius:10px;
 }
 .form-control{
   background:var(--inset);
   border:1px solid var(--line);
-  border-radius:.85rem;
+  border-radius:10px;
   color:var(--text);
-  padding:.68rem .95rem;
 }
 .form-control:focus{
-  background:var(--inset);
+  background:var(--surface);
   border-color:var(--accent);
-  color:var(--text);
-  box-shadow:0 0 0 .2rem rgba(56,189,248,.16);
+  box-shadow:0 0 0 3px rgba(2,132,199,.12);
 }
-.form-control::placeholder{color:#64748b}
-.btn-main{
-  background:linear-gradient(135deg,#38bdf8 0%,#6366f1 100%);
-  border:none;
-  color:#04101d;
+.btn-accent{
+  background:var(--accent);
+  border:1px solid var(--accent);
+  color:#ffffff;
   font-weight:700;
-  border-radius:.8rem;
-  transition:transform .15s ease, box-shadow .2s ease, opacity .2s ease;
+  border-radius:10px;
 }
-.btn-main:hover:not(:disabled){
-  color:#04101d;
-  transform:translateY(-1px);
-  box-shadow:0 10px 25px -10px rgba(56,189,248,.65);
-}
-.btn-main:disabled{opacity:.55;color:#04101d}
-.btn-ghost{
-  background:rgba(15,23,42,.7);
+.btn-accent:hover:not(:disabled){background:#0369a1;border-color:#0369a1;color:#ffffff}
+.btn-soft{
+  background:var(--surface);
   border:1px solid var(--line);
   color:var(--text);
-  border-radius:.75rem;
   font-weight:600;
-  transition:.2s ease;
+  border-radius:10px;
 }
-.btn-ghost:hover{
-  background:rgba(56,189,248,.1);
-  border-color:var(--accent);
-  color:var(--accent);
-}
+.btn-soft:hover{border-color:var(--accent);color:var(--accent)}
 .vote-btn{
   width:100%;
   text-align:left;
-  padding:.88rem 1rem;
   background:var(--inset);
   border:1px solid var(--line);
-  border-radius:.9rem;
-  color:var(--text);
-  transition:border-color .2s ease, transform .15s ease, box-shadow .2s ease;
-}
-.vote-btn:not(:disabled):hover{
-  border-color:var(--c);
-  transform:translateY(-1px);
-}
-.vote-btn.mine{
-  border-color:var(--c);
-  box-shadow:inset 4px 0 0 var(--c), 0 0 0 1px rgba(255,255,255,.04);
-}
-.track{
-  height:7px;
-  background:rgba(30,41,59,.9);
-  border-radius:999px;
-  overflow:hidden;
-  margin-top:.55rem;
-}
-.track div{
-  height:100%;
-  width:0;
-  background:var(--c);
-  border-radius:999px;
-  transition:width .45s cubic-bezier(.22,1,.36,1);
-}
-.nav-pills .nav-link{
-  color:var(--muted);
-  font-weight:600;
-  border-radius:.7rem;
-  padding:.42rem .9rem;
-  font-size:.88rem;
-}
-.nav-pills .nav-link.active{
-  background:rgba(56,189,248,.16);
-  color:var(--accent);
-  border:1px solid rgba(56,189,248,.35);
-}
-.player-item{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:.75rem;
-  padding:.78rem .95rem;
-  transition:border-color .2s ease, transform .15s ease;
-}
-.player-item:hover{border-color:var(--line-hover);transform:translateY(-1px)}
-.player-item.top{
-  border-color:rgba(56,189,248,.55);
-  background:linear-gradient(135deg,rgba(56,189,248,.09),rgba(9,14,30,.9));
-}
-.comment-card{
-  padding:.95rem 1.05rem;
-  border-left:3px solid rgba(56,189,248,.45);
-}
-.modal-content{
-  background:#0f172a;
-  border:1px solid var(--line);
-  border-radius:1.25rem;
-  box-shadow:0 30px 70px -20px rgba(0,0,0,.9);
-}
-.toast-container .toast{
-  background:#0f172a;
-  border:1px solid var(--line);
-  border-radius:.85rem;
+  border-radius:10px;
+  padding:.8rem 1rem;
   color:var(--text);
 }
+.vote-btn:not(:disabled):hover{border-color:var(--c)}
+.vote-btn.mine{border-color:var(--c);box-shadow:inset 4px 0 0 var(--c);background:var(--surface)}
+.meter{height:6px;background:#e2e8f0;border-radius:99px;overflow:hidden;margin-top:.5rem}
+.meter>div{height:100%;width:0;background:var(--c)}
+.nav-pills .nav-link{color:var(--muted);font-weight:600;border-radius:8px;padding:.38rem .85rem;font-size:.88rem}
+.nav-pills .nav-link.active{background:var(--accent-soft);color:var(--accent)}
+.player-row{display:flex;justify-content:space-between;align-items:center;gap:.75rem;padding:.75rem .9rem}
+.player-row.top{border-color:var(--accent);background:#f0f9ff}
+.qr-box{
+  width:136px;height:136px;
+  background:#ffffff;
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px;
+  display:grid;
+  place-items:center;
+  flex-shrink:0;
+}
+.comment-item{padding:.85rem 1rem;border-left:3px solid var(--accent)}
+.toast-container .toast{background:var(--surface);border:1px solid var(--line);color:var(--text);border-radius:12px}
 footer a{color:var(--accent);font-weight:600;text-decoration:none}
 footer a:hover{text-decoration:underline}
-a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 
-<main class="container py-4 py-md-5 px-3" style="max-width:980px">
-  <!-- Header -->
-  <header class="d-flex flex-column flex-md-row justify-content-between align-items-md-end gap-3 mb-4">
-    <div>
-      <a href="https://ajmaineplay.netlify.app/" class="live-pill mb-3">
-        <span class="dot"></span>
-        <span>LIVE • ajmaineplay.netlify.app</span>
+<!-- Full-width Topbar -->
+<header class="topbar">
+  <div class="wrap py-3 d-flex flex-wrap justify-content-between align-items-center gap-3">
+    <div class="d-flex align-items-center gap-3">
+      <a href="https://ajmaineplay.netlify.app/" class="text-decoration-none d-inline-flex align-items-center gap-2 text-dark fw-bold">
+        <span class="live-dot"></span>
+        <span class="font-display fs-5">ISP Playlist</span>
       </a>
-      <h1 class="mb-2">ISP Playlist</h1>
-      <p class="fs-5 muted mb-0">দ্রুত, ক্লিন ও ঝামেলাহীন লাইভ টিভি এবং IPTV স্ট্রিমিং প্লেলিস্ট।</p>
+      <span class="badge rounded-pill bg-light text-secondary border d-none d-sm-inline">ajmaineplay.netlify.app</span>
     </div>
-    <div class="d-flex gap-2">
-      <button type="button" class="btn btn-ghost btn-sm px-3 py-2" data-bs-toggle="modal" data-bs-target="#guideModal">
+    <div class="d-flex flex-wrap gap-2">
+      <button type="button" class="btn btn-soft btn-sm px-3" data-bs-toggle="modal" data-bs-target="#tvModal">
+        <i class="bi bi-tv me-1"></i> TV শর্টকাট / QR
+      </button>
+      <button type="button" class="btn btn-soft btn-sm px-3" data-bs-toggle="modal" data-bs-target="#guideModal">
         <i class="bi bi-question-circle me-1"></i> সেটআপ গাইড
       </button>
-      <a href="https://ajmaineplay.netlify.app/playlist.m3u" download="playlist.m3u" class="btn btn-main btn-sm px-3 py-2">
+      <a href="https://ajmaineplay.netlify.app/playlist.m3u" download="playlist.m3u" class="btn btn-accent btn-sm px-3">
         <i class="bi bi-download me-1"></i> M3U ডাউনলোড
       </a>
     </div>
-  </header>
+  </div>
+</header>
 
-  <!-- Playlist URL Card -->
-  <section class="glass-card signal p-3 p-sm-4 mb-4">
-    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-2">
-      <h2 class="h6 fw-bold mb-0"><i class="bi bi-broadcast text-info me-2"></i>M3U Playlist URL</h2>
-      <span class="badge rounded-pill text-bg-dark border border-secondary-subtle fw-normal">
-        <i class="bi bi-shield-check text-success me-1"></i>Ready to stream
-      </span>
-    </div>
-    <p class="small muted mb-3">লিংকটি কপি করে আপনার পছন্দের IPTV প্লেয়ার (যেমন: TiviMate, OTT Navigator বা VLC)-এ পেস্ট করুন।</p>
+<!-- Full-width Content Grid -->
+<main class="wrap py-4">
+  <div class="row g-3 g-lg-4">
+    <!-- Left Column: Playlist, TV Alternative & Voting -->
+    <div class="col-lg-7 d-flex flex-column gap-3 gap-lg-4">
+      <!-- Playlist URL + TV Alternative -->
+      <section class="panel overflow-hidden">
+        <div class="signal-bar"></div>
+        <div class="p-3 p-sm-4">
+          <div class="d-flex flex-wrap justify-content-between align-items-start gap-2 mb-2">
+            <div>
+              <h1 class="h3 fw-extrabold mb-1">লাইভ টিভি ও IPTV প্লেলিস্ট</h1>
+              <p class="text-secondary small mb-0">দ্রুত, ক্লিন ও ঝামেলাহীন স্ট্রিমিং। টিভিতে লিংক টাইপ না করে নিচের বিকল্প ব্যবহার করুন।</p>
+            </div>
+            <span class="badge text-bg-success-subtle text-success border border-success-subtle">Active M3U</span>
+          </div>
 
-    <div class="inset p-2 d-flex flex-column flex-sm-row gap-2 mb-3">
-      <div class="input-group">
-        <span class="input-group-text bg-transparent border-0 text-info"><i class="bi bi-link-45deg fs-5"></i></span>
-        <input id="url" class="form-control border-0 bg-transparent shadow-none font-monospace small" value="https://ajmaineplay.netlify.app/playlist.m3u" readonly aria-label="Playlist URL">
-      </div>
-      <button type="button" id="copy" class="btn btn-main px-4 text-nowrap">
-        <i class="bi bi-clipboard me-1"></i> Copy
-      </button>
-    </div>
+          <div class="inset p-2 d-flex flex-column flex-sm-row gap-2 my-3">
+            <input id="url" class="form-control border-0 bg-transparent shadow-none font-monospace small" value="https://ajmaineplay.netlify.app/playlist.m3u" readonly aria-label="Playlist URL">
+            <button type="button" id="copy" class="btn btn-accent px-4 text-nowrap">
+              <i class="bi bi-clipboard me-1"></i> Copy
+            </button>
+          </div>
 
-    <div class="d-flex flex-wrap gap-2">
-      <a href="https://ajmaineplay.netlify.app/playlist.m3u" download="playlist.m3u" class="btn btn-ghost btn-sm">
-        <i class="bi bi-download me-1"></i> Download M3U
-      </a>
-      <a href="https://ajmaineplay.netlify.app/playlist.m3u" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">
-        <i class="bi bi-box-arrow-up-right me-1"></i> Open Link
-      </a>
-      <button type="button" class="btn btn-ghost btn-sm" data-bs-toggle="modal" data-bs-target="#guideModal">
-        <i class="bi bi-play-circle me-1"></i> কিভাবে চালাবেন?
-      </button>
-    </div>
-  </section>
+          <!-- TV Typing Alternative Box -->
+          <div class="inset p-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3 mb-3">
+            <div class="d-flex align-items-center gap-3">
+              <div class="qr-box">
+                <img id="qrImg" alt="TV QR Code" width="118" height="118" class="img-fluid">
+              </div>
+              <div>
+                <div class="fw-bold small mb-1"><i class="bi bi-qr-code-scan text-primary me-1"></i> টিভিতে টাইপ করার ঝামেলা নেই</div>
+                <div class="text-secondary small mb-2">ফোনের ক্যামেরা দিয়ে QR স্ক্যান করে সরাসরি লিংক কপি করুন, অথবা ব্রাউজারে শর্ট-লিংক ব্যবহার করুন।</div>
+                <div class="d-flex flex-wrap gap-2">
+                  <button type="button" class="btn btn-soft btn-sm" data-bs-toggle="modal" data-bs-target="#tvModal">বড় QR ও বিকল্প</button>
+                  <a href="https://ajmaineplay.netlify.app/playlist.m3u" target="_blank" rel="noopener" class="btn btn-soft btn-sm">Open M3U</a>
+                </div>
+              </div>
+            </div>
+          </div>
 
-  <!-- Live ISP Voting -->
-  <section class="glass-card p-3 p-sm-4 mb-4">
-    <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
-      <div>
-        <h2 class="h6 fw-bold mb-1"><i class="bi bi-bar-chart-line text-warning me-2"></i>এই প্লেলিস্টটি কি আপনার ISP দিয়ে চলছে?</h2>
-        <p class="small muted mb-0">আপনার বর্তমান অভিজ্ঞতা অনুযায়ী একটি অপশনে ভোট দিন।</p>
-      </div>
-      <span class="badge rounded-pill text-bg-dark border border-secondary-subtle px-3 py-2 text-nowrap">
-        মোট ভোট: <b id="total" class="text-info">0</b>
-      </span>
-    </div>
-    <div id="warn" class="alert alert-warning small py-2 d-none" role="alert"></div>
-    <div id="votes" class="d-grid gap-2"></div>
-    <button type="button" id="change" class="btn btn-link btn-sm text-info text-decoration-none px-0 mt-2 d-none">
-      <i class="bi bi-arrow-repeat me-1"></i>ভোট পরিবর্তন করুন
-    </button>
-  </section>
-
-  <!-- Recommended Players -->
-  <section class="glass-card p-3 p-sm-4 mb-4">
-    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3 mb-3">
-      <div>
-        <h2 class="h6 fw-bold mb-1"><i class="bi bi-tv text-info me-2"></i>সাজেস্টেড IPTV প্লেয়ারসমূহ</h2>
-        <p class="small muted mb-0">আপনার ডিভাইস অনুযায়ী সেরা প্লেয়ারটি বেছে নিন।</p>
-      </div>
-      <ul class="nav nav-pills" id="playerTabs" role="tablist"></ul>
-    </div>
-    <div class="tab-content" id="players"></div>
-  </section>
-
-  <!-- Live Comments -->
-  <section class="glass-card p-3 p-sm-4 mb-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
-      <h2 class="h6 fw-bold mb-0"><i class="bi bi-chat-square-text text-success me-2"></i>লাইভ মতামত ও কমেন্টস</h2>
-      <span class="badge rounded-pill text-bg-dark border border-secondary-subtle"><span id="count">0</span> টি মতামত</span>
-    </div>
-
-    <form id="form" class="row g-2 mb-4">
-      <div class="col-sm-6">
-        <input id="name" class="form-control" placeholder="আপনার নাম" maxlength="40" required>
-      </div>
-      <div class="col-sm-6">
-        <input id="isp" class="form-control" placeholder="আপনার ISP নাম (যেমন: Dot, Carnival)" maxlength="40" required>
-      </div>
-      <div class="col-12">
-        <textarea id="text" class="form-control" rows="2" placeholder="আপনার অভিজ্ঞতা লিখুন..." maxlength="300" required></textarea>
-        <div class="d-flex justify-content-between align-items-center mt-2">
-          <small class="muted"><span id="charCount">0</span>/300 অক্ষর</small>
-          <button id="post" class="btn btn-main btn-sm px-4 py-2" disabled>
-            <i class="bi bi-send-fill me-1"></i> পোস্ট করুন
-          </button>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="https://ajmaineplay.netlify.app/playlist.m3u" download="playlist.m3u" class="btn btn-soft btn-sm">
+              <i class="bi bi-download me-1"></i> Download M3U
+            </a>
+            <button type="button" class="btn btn-soft btn-sm" data-bs-toggle="modal" data-bs-target="#guideModal">
+              <i class="bi bi-play-circle me-1"></i> কিভাবে চালাবেন?
+            </button>
+          </div>
         </div>
-      </div>
-    </form>
+      </section>
 
-    <div id="list" class="d-grid gap-2">
-      <div class="small muted text-center py-3">লোড হচ্ছে...</div>
+      <!-- Live ISP Voting -->
+      <section class="panel p-3 p-sm-4">
+        <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+          <div>
+            <h2 class="h6 fw-bold mb-1">এই প্লেলিস্টটি কি আপনার ISP দিয়ে চলছে?</h2>
+            <p class="text-secondary small mb-0">আপনার বর্তমান অভিজ্ঞতা অনুযায়ী একটি অপশনে ভোট দিন।</p>
+          </div>
+          <span class="badge rounded-pill bg-light text-dark border px-3 py-2 text-nowrap">
+            মোট ভোট: <b id="total" class="text-primary">0</b>
+          </span>
+        </div>
+        <div id="warn" class="alert alert-warning small py-2 d-none" role="alert"></div>
+        <div id="votes" class="d-grid gap-2"></div>
+        <button type="button" id="change" class="btn btn-link btn-sm text-decoration-none px-0 mt-2 d-none">
+          <i class="bi bi-arrow-repeat me-1"></i>ভোট পরিবর্তন করুন
+        </button>
+      </section>
     </div>
-  </section>
 
-  <!-- Footer -->
-  <footer class="text-center small muted pt-2 pb-3">
-    Developed &amp; Maintained by <a href="https://ajmaineplay.netlify.app/">Ajmaine Al Arafat</a>
-    <br>© <span id="year"></span> Ajmaine Play. All rights reserved.
-  </footer>
+    <!-- Right Column: Players & Live Comments -->
+    <div class="col-lg-5 d-flex flex-column gap-3 gap-lg-4">
+      <!-- Recommended Players -->
+      <section class="panel p-3 p-sm-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
+          <h2 class="h6 fw-bold mb-0"><i class="bi bi-collection-play text-primary me-1"></i>সাজেস্টেড প্লেয়ার</h2>
+          <ul class="nav nav-pills" id="playerTabs" role="tablist"></ul>
+        </div>
+        <div class="tab-content" id="players"></div>
+      </section>
+
+      <!-- Live Comments -->
+      <section class="panel p-3 p-sm-4">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <h2 class="h6 fw-bold mb-0"><i class="bi bi-chat-dots text-success me-1"></i>লাইভ মতামত</h2>
+          <span class="badge rounded-pill bg-light text-dark border"><span id="count">0</span> টি</span>
+        </div>
+
+        <form id="form" class="row g-2 mb-3">
+          <div class="col-sm-6">
+            <input id="name" class="form-control form-control-sm" placeholder="আপনার নাম" maxlength="40" required>
+          </div>
+          <div class="col-sm-6">
+            <input id="isp" class="form-control form-control-sm" placeholder="আপনার ISP নাম" maxlength="40" required>
+          </div>
+          <div class="col-12">
+            <textarea id="text" class="form-control form-control-sm" rows="2" placeholder="আপনার অভিজ্ঞতা লিখুন..." maxlength="300" required></textarea>
+            <div class="d-flex justify-content-between align-items-center mt-2">
+              <small class="text-secondary"><span id="charCount">0</span>/300</small>
+              <button id="post" class="btn btn-accent btn-sm px-3" disabled>
+                <i class="bi bi-send-fill me-1"></i>পোস্ট করুন
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div id="list" class="d-grid gap-2" style="max-height:420px;overflow-y:auto">
+          <div class="small text-secondary text-center py-3">লোড হচ্ছে...</div>
+        </div>
+      </section>
+    </div>
+  </div>
 </main>
 
-<!-- Setup Guide Modal (Popup Dialogue) -->
-<div class="modal fade" id="guideModal" tabindex="-1" aria-labelledby="guideModalLabel" aria-hidden="true">
+<footer class="wrap py-3 border-top bg-white small text-secondary d-flex flex-wrap justify-content-between align-items-center gap-2">
+  <div>Developed &amp; Maintained by <a href="https://ajmaineplay.netlify.app/">Ajmaine Al Arafat</a></div>
+  <div>© <span id="year"></span> Ajmaine Play</div>
+</footer>
+
+<!-- TV Shortcut / QR Modal -->
+<div class="modal fade" id="tvModal" tabindex="-1" aria-hidden="true">
   <div class="modal-dialog modal-dialog-centered">
-    <div class="modal-content">
-      <div class="modal-header border-secondary-subtle">
-        <h5 class="modal-title fw-bold" id="guideModalLabel"><i class="bi bi-rocket-takeoff text-info me-2"></i>কিভাবে প্লেলিস্ট চালাবেন?</h5>
-        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="bi bi-tv text-primary me-2"></i>টিভিতে সহজে লোড করার উপায়</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body small">
-        <ol class="ps-3 d-grid gap-2 mb-3">
-          <li><strong>লিংক কপি করুন:</strong> উপরের <em>Copy</em> বাটনে ক্লিক করে M3U লিংকটি কপি করুন।</li>
-          <li><strong>প্লেয়ার ওপেন করুন:</strong> Android TV/ফোনে <strong>TiviMate</strong> বা <strong>OTT Navigator</strong> এবং PC-তে <strong>VLC Media Player</strong> চালু করুন।</li>
-          <li><strong>লিংক পেস্ট করুন:</strong> প্লেয়ারের <em>Add Playlist / Network Stream (Ctrl+N)</em> অপশনে গিয়ে লিংকটি পেস্ট করুন।</li>
-          <li><strong>উপভোগ করুন:</strong> চ্যানেল লিস্ট লোড হলেই লাইভ টিভি দেখতে পারবেন।</li>
-        </ol>
-        <div class="alert alert-info bg-info bg-opacity-10 border-info-subtle text-light mb-0 py-2">
-          <i class="bi bi-lightbulb me-1 text-info"></i> <strong>টিপস:</strong> কোনো চ্যানেল বাফারিং করলে কিছুক্ষণ অপেক্ষা করুন অথবা আপনার ISP পরিবর্তন করে চেষ্টা করুন।
+        <div class="d-flex flex-column align-items-center text-center mb-3">
+          <div class="qr-box mb-2" style="width:180px;height:180px">
+            <img id="qrModalImg" alt="Large TV QR Code" width="160" height="160" class="img-fluid">
+          </div>
+          <div class="fw-semibold">QR স্ক্যান করে ফোনে লিংক নিন</div>
+        </div>
+        <div class="inset p-3 mb-2">
+          <div class="fw-bold mb-1">১. Local Send / File Transfer (সবচেয়ে সহজ)</div>
+          <div class="text-secondary">ফোনে <strong>M3U ডাউনলোড</strong> করে Send Anywhere বা LocalSend দিয়ে সরাসরি Android TV-তে পাঠান।</div>
+        </div>
+        <div class="inset p-3">
+          <div class="fw-bold mb-1">২. ছোট রিডাইরেক্ট লিংক (ঐচ্ছিক)</div>
+          <div class="text-secondary">আপনার কোনো শর্ট ডোমেইন বা Cloudflare/Netlify রিডাইরেক্ট থাকলে (যেমন <code>/m3u</code>), সেটি দিয়ে টিভিতে টাইপ করা আরও সহজ হবে।</div>
         </div>
       </div>
-      <div class="modal-footer border-secondary-subtle">
-        <button type="button" class="btn btn-ghost btn-sm" data-bs-dismiss="modal">বন্ধ করুন</button>
-        <button type="button" class="btn btn-main btn-sm" id="modalCopy">লিংক কপি করুন</button>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-soft btn-sm" data-bs-dismiss="modal">বন্ধ করুন</button>
+        <button type="button" class="btn btn-accent btn-sm" id="tvCopyBtn">লিংক কপি করুন</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Toast Container (Popup Notification) -->
-<div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index:1090">
-  <div id="liveToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+<!-- Guide Modal -->
+<div class="modal fade" id="guideModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content border-0 shadow">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold"><i class="bi bi-play-circle text-primary me-2"></i>কিভাবে চালাবেন?</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body small">
+        <ol class="ps-3 d-grid gap-2 mb-0">
+          <li><strong>Copy</strong> বাটনে ক্লিক করে M3U লিংক কপি করুন।</li>
+          <li><strong>TiviMate</strong>, <strong>OTT Navigator</strong> বা <strong>VLC</strong> ওপেন করুন।</li>
+          <li><em>Add Playlist / Network Stream</em>-এ গিয়ে লিংক পেস্ট করুন।</li>
+          <li>চ্যানেল লোড হলে লাইভ টিভি উপভোগ করুন।</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-accent btn-sm" data-bs-dismiss="modal">ঠিক আছে</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+  <div id="liveToast" class="toast align-items-center" role="alert" aria-live="assertive" aria-atomic="true">
     <div class="d-flex">
       <div class="toast-body d-flex align-items-center gap-2 small">
-        <i id="toastIcon" class="bi bi-check-circle-fill text-success fs-6"></i>
+        <i id="toastIcon" class="bi bi-check-circle-fill text-success"></i>
         <span id="toastMsg">সফল হয়েছে!</span>
       </div>
-      <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      <button type="button" class="btn-close me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
     </div>
   </div>
 </div>
@@ -391,86 +347,69 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 const $ = id => document.getElementById(id);
 $("year").textContent = new Date().getFullYear();
 
-// Toast helper
-const toastEl = $("liveToast");
-const bsToast = new bootstrap.Toast(toastEl, { delay: 2400 });
+const PLAYLIST_URL = $("url").value;
+const qrUrl = size => `https://api.qrserver.com/v1/create-qr-code/?size=${size}x${size}&data=${encodeURIComponent(PLAYLIST_URL)}`;
+$("qrImg").src = qrUrl(140);
+$("qrModalImg").src = qrUrl(220);
+
+const bsToast = new bootstrap.Toast($("liveToast"), { delay: 2200 });
 function showToast(msg, icon = "bi-check-circle-fill text-success") {
   $("toastMsg").textContent = msg;
-  $("toastIcon").className = `bi ${icon} fs-6`;
+  $("toastIcon").className = `bi ${icon}`;
   bsToast.show();
 }
 
-// Copy helper
-async function copyPlaylist(btn) {
-  try { await navigator.clipboard.writeText($("url").value); }
+async function copyLink(btn) {
+  try { await navigator.clipboard.writeText(PLAYLIST_URL); }
   catch { $("url").select(); document.execCommand("copy"); }
-  showToast("M3U প্লেলিস্ট লিংক কপি হয়েছে!");
+  showToast("M3U লিংক কপি হয়েছে!");
   if (btn) {
-    const old = btn.innerHTML;
-    btn.innerHTML = '<i class="bi bi-check2-all me-1"></i> Copied!';
-    setTimeout(() => btn.innerHTML = old, 1800);
+    const prev = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-check2 me-1"></i>Copied';
+    setTimeout(() => btn.innerHTML = prev, 1500);
   }
 }
-$("copy").onclick = () => copyPlaylist($("copy"));
-$("modalCopy").onclick = () => copyPlaylist($("modalCopy"));
+$("copy").onclick = () => copyLink($("copy"));
+$("tvCopyBtn").onclick = () => copyLink($("tvCopyBtn"));
 
-// Character counter
-$("text").addEventListener("input", () => {
-  $("charCount").textContent = $("text").value.length;
-});
+$("text").addEventListener("input", () => { $("charCount").textContent = $("text").value.length; });
 
-// Recommended Players Tabs
 const TIVIMATE = "https://mega.nz/file/6vICmI6R#YqOIVIRDvMCAO1yrAySJjMQqh_JLxgdSYMuK7TlQrYE";
 const groups = {
-  "Android & TV": [
-    ["TiviMate", "Android TV • Best Choice", TIVIMATE],
-    ["OTT Navigator", "Fast EPG & Smooth UI"],
-    ["IPTV Smarters Pro", "Easy setup for mobile"],
-    ["Televizo", "Lightweight & clean"]
+  "TV": [
+    ["TiviMate", "Android TV", TIVIMATE],
+    ["OTT Navigator", "Fast EPG"],
+    ["Televizo", "Light UI"],
+    ["IPTV Smarters", "Easy setup"]
   ],
-  "Desktop": [
-    ["VLC Media Player", "Press Ctrl+N to stream"],
-    ["PotPlayer", "Windows high performance"],
-    ["Kodi", "PVR IPTV Simple Client"],
-    ["MPV", "Ultra low RAM usage"]
+  "PC": [
+    ["VLC", "Ctrl+N stream"],
+    ["PotPlayer", "Windows"],
+    ["Kodi", "PVR Client"],
+    ["MPV", "Low RAM"]
   ],
   "Apple": [
-    ["iPlayTV", "Apple TV optimized"],
-    ["GSE Smart IPTV", "Full M3U & EPG support"],
-    ["UHF", "Modern iOS / tvOS UI"],
-    ["VLC", "Simple iOS streaming"]
+    ["iPlayTV", "Apple TV"],
+    ["GSE Smart IPTV", "M3U & EPG"],
+    ["UHF", "iOS / tvOS"],
+    ["VLC", "iOS stream"]
   ]
 };
-
 const entries = Object.entries(groups);
-$("playerTabs").innerHTML = entries.map(([title], i) => {
-  const id = `tab-${i}`;
-  return `<li class="nav-item" role="presentation">
-    <button class="nav-link ${i === 0 ? "active" : ""}" id="${id}-btn" data-bs-toggle="pill" data-bs-target="#${id}" type="button" role="tab">${title}</button>
-  </li>`;
-}).join("");
-
-$("players").innerHTML = entries.map(([, apps], i) => {
-  const id = `tab-${i}`;
-  return `<div class="tab-pane fade ${i === 0 ? "show active" : ""}" id="${id}" role="tabpanel">
-    <div class="row g-2">
-      ${apps.map(([n, d, link]) => `
-        <div class="col-md-6">
-          <div class="player-item inset ${link ? "top" : ""}">
-            <div>
-              <div class="fw-semibold small d-flex align-items-center gap-2">
-                ${n} ${link ? '<span class="badge text-bg-info text-dark" style="font-size:.65rem">TOP</span>' : ""}
-              </div>
-              <div class="small muted">${d}</div>
-            </div>
-            ${link
-              ? `<a class="btn btn-main btn-sm text-nowrap px-3" href="${link}" target="_blank" rel="noopener"><i class="bi bi-download me-1"></i>ডাউনলোড</a>`
-              : `<span class="small text-info"><i class="bi bi-check2-circle"></i></span>`}
-          </div>
+$("playerTabs").innerHTML = entries.map(([t], i) =>
+  `<li class="nav-item"><button class="nav-link ${i === 0 ? "active" : ""}" data-bs-toggle="pill" data-bs-target="#p${i}" type="button">${t}</button></li>`
+).join("");
+$("players").innerHTML = entries.map(([, apps], i) =>
+  `<div class="tab-pane fade ${i === 0 ? "show active" : ""}" id="p${i}">
+    <div class="d-grid gap-2">
+      ${apps.map(([n, d, link]) =>
+        `<div class="player-row inset ${link ? "top" : ""}">
+          <div><div class="fw-semibold small">${n}</div><div class="text-secondary small">${d}</div></div>
+          ${link ? `<a class="btn btn-accent btn-sm text-nowrap" href="${link}" target="_blank" rel="noopener">ডাউনলোড</a>` : ""}
         </div>`).join("")}
     </div>
-  </div>`;
-}).join("");
+  </div>`
+).join("");
 </script>
 
 <script type="module">
@@ -491,21 +430,19 @@ const app = initializeApp({
 const auth = getAuth(app), db = getDatabase(app);
 const $ = id => document.getElementById(id);
 const OPTS = {
-  smooth: ["হ্যাঁ, স্মুথলি চলছে", "#10b981", "bi-check-circle-fill"],
-  buffering: ["বাফারিং হচ্ছে", "#f59e0b", "bi-hourglass-split"],
-  down: ["চলছে না", "#f43f5e", "bi-x-circle-fill"]
+  smooth: ["হ্যাঁ, স্মুথলি চলছে", "#059669"],
+  buffering: ["বাফারিং হচ্ছে", "#d97706"],
+  down: ["চলছে না", "#dc2626"]
 };
 let uid = null, all = {}, changing = false;
 const warn = m => { $("warn").textContent = m; $("warn").classList.remove("d-none"); };
 
-$("votes").innerHTML = Object.entries(OPTS).map(([k, [label, color, icon]]) =>
+$("votes").innerHTML = Object.entries(OPTS).map(([k, [label, color]]) =>
   `<button type="button" class="vote-btn" data-k="${k}" style="--c:${color}" disabled>
-    <span class="d-flex justify-content-between align-items-center small fw-semibold">
-      <span><i class="bi ${icon} me-2" style="color:${color}"></i>${label}</span>
-      <span class="stat font-monospace">0% (0)</span>
-    </span>
-    <div class="track"><div></div></div>
-  </button>`).join("");
+    <span class="d-flex justify-content-between small fw-semibold"><span>${label}</span><span class="stat font-monospace">0% (0)</span></span>
+    <div class="meter"><div></div></div>
+  </button>`
+).join("");
 
 function render() {
   const votes = Object.values(all).filter(v => OPTS[v?.choice]);
@@ -516,7 +453,7 @@ function render() {
     const c = votes.filter(v => v.choice === b.dataset.k).length;
     const p = votes.length ? Math.round(c / votes.length * 100) : 0;
     b.querySelector(".stat").textContent = `${p}% (${c})`;
-    b.querySelector(".track div").style.width = p + "%";
+    b.querySelector(".meter>div").style.width = p + "%";
     b.classList.toggle("mine", mine === b.dataset.k);
     b.disabled = !uid || locked;
   });
@@ -529,14 +466,13 @@ $("votes").onclick = async e => {
   changing = false;
   try {
     await set(ref(db, `isp_votes/${uid}`), { choice: b.dataset.k, updatedAt: Date.now() });
-    if (window.showToast) window.showToast("আপনার ভোট সফলভাবে সংরক্ষিত হয়েছে!");
+    showToast("ভোট সংরক্ষিত হয়েছে!");
   } catch (err) { warn(`ভোট সেভ হচ্ছে না: ${err.message}`); }
   render();
 };
 $("change").onclick = () => { changing = true; render(); };
 
-onValue(ref(db, "isp_votes"), s => { all = s.val() || {}; render(); },
-  e => warn(`ভোট লোড হচ্ছে না: ${e.message}`));
+onValue(ref(db, "isp_votes"), s => { all = s.val() || {}; render(); }, e => warn(`ভোট লোড হচ্ছে না: ${e.message}`));
 
 const el = (tag, cls, text = "") => Object.assign(document.createElement(tag), { className: cls, textContent: text });
 onValue(query(ref(db, "isp_comments"), limitToLast(50)), s => {
@@ -544,16 +480,17 @@ onValue(query(ref(db, "isp_comments"), limitToLast(50)), s => {
   s.forEach(c => { rows.unshift(c.val() || {}); });
   $("count").textContent = rows.length;
   $("list").replaceChildren(...(rows.length ? rows.map(r => {
-    const item = el("div", "inset comment-card"), top = el("div", "d-flex justify-content-between align-items-center flex-wrap gap-2 small");
-    const who = el("div", "d-flex align-items-center gap-2");
-    who.append(el("strong", "", r.name || "Anon"), el("span", "badge rounded-pill text-bg-dark border border-secondary-subtle text-info", r.isp || "ISP"));
+    const item = el("div", "inset comment-item");
+    const top = el("div", "d-flex justify-content-between align-items-center gap-2 small");
+    const who = el("div", "");
+    who.append(el("strong", "", r.name || "Anon"), el("span", "badge bg-white text-dark border ms-2", r.isp || "ISP"));
     const time = r.createdAt ? new Date(r.createdAt).toLocaleString("bn-BD", { month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "";
-    top.append(who, el("span", "muted", time));
-    const body = el("p", "small mb-0 mt-2 text-break", r.comment || "");
+    top.append(who, el("span", "text-secondary", time));
+    const body = el("p", "small mb-0 mt-1 text-break", r.comment || "");
     body.style.whiteSpace = "pre-wrap";
     item.append(top, body);
     return item;
-  }) : [el("div", "small muted text-center py-3", "এখনও কোনো কমেন্ট নেই। প্রথম মতামতটি আপনি দিন!")]));
+  }) : [el("div", "small text-secondary text-center py-3", "এখনও কোনো কমেন্ট নেই।")]));
 }, e => warn(`কমেন্ট লোড হচ্ছে না: ${e.message}`));
 
 $("form").onsubmit = async e => {
@@ -565,7 +502,7 @@ $("form").onsubmit = async e => {
     await push(ref(db, "isp_comments"), { uid, name, isp, comment, createdAt: Date.now() });
     $("text").value = "";
     $("charCount").textContent = "0";
-    if (window.showToast) window.showToast("আপনার মতামত পোস্ট করা হয়েছে!");
+    showToast("মতামত পোস্ট হয়েছে!");
   } catch (err) { warn(`কমেন্ট পোস্ট হচ্ছে না: ${err.message}`); }
   finally { $("post").disabled = false; }
 };
